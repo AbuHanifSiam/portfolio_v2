@@ -1,69 +1,52 @@
-'use client';
-
 import Link from 'next/link';
+import Image from 'next/image';
 import { projects } from '@/data/projects';
 import styles from './CaseStudies.module.css';
 
 export default function CaseStudies() {
   return (
-    <section id="work" className={styles.section}>
-      <div className={styles.container}>
-        {/* Section Header */}
-        <header className={styles.header}>
-          <h2 className={styles.title} data-animate="section-title">
-            Case Studies
-          </h2>
-          <p className={styles.subtitle} data-animate="section-subtitle">
-            Every project tells a story of problems solved.
-          </p>
-        </header>
-
-        {/* Project Grid */}
-        <div className={styles.grid}>
-          {projects.map((project) => (
-            <Link
-              key={project.id}
-              href={`/case-studies/${project.id}`}
-              id={project.id}
-              className={styles.card}
-              data-animate="card-rise"
-            >
-              {/* Preview Area */}
-              <div
-                className={styles.preview}
-                style={{ background: '#ffffff' }}
-              >
-                {project.logo ? (
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img
-                    src={project.logo}
-                    alt={`${project.name} Logo`}
-                    className={styles.previewLogo}
-                  />
-                ) : (
-                  <span className={styles.previewIcon} aria-hidden="true">
-                    {project.icon}
-                  </span>
-                )}
-              </div>
-
-              {/* Card Body */}
-              <div className={styles.cardBody}>
-                <h3 className={styles.cardTitle}>{project.name}</h3>
-                <p className={styles.cardDesc}>{project.description}</p>
-
-                {/* Metric Badges */}
-                <div className={styles.metrics}>
-                  {project.metrics.map((metric) => (
-                    <span key={metric} className={styles.badge}>
-                      {metric}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </Link>
-          ))}
+    <section id="work" className={`wrap ${styles.section}`} aria-labelledby="work-title">
+      <div className={`sectionHead ${styles.head}`}>
+        <div className="eyebrowStack">
+          <span className="mono">Case studies</span>
+          <h2 id="work-title">What I was handed, what I changed, what shipped.</h2>
         </div>
+        <span className={`mono ${styles.headNote}`}>Each one: challenge → strategy → results</span>
+      </div>
+
+      <div className={styles.grid}>
+        {projects.map((project) => (
+          <Link key={project.id} href={`/case-studies/${project.id}`} className={`card ${styles.card}`}>
+            <div className={styles.cardTop}>
+              <Image src={project.logo} alt={project.name} width={140} height={32} className={styles.logo} />
+              <span className={`mono ${styles.tag}`}>{project.tag}</span>
+            </div>
+
+            <div className={styles.cardBody}>
+              <h3 className={styles.cardTitle}>{project.name}</h3>
+              <p className={styles.cardSummary}>{project.summary}</p>
+            </div>
+
+            <dl className={styles.metrics}>
+              {project.highlights.map((m) => (
+                <div key={m.label} className={styles.metric}>
+                  <dt className="srOnly">{m.label}</dt>
+                  <dd className={styles.metricValue}>{m.value}</dd>
+                  <dd className={styles.metricLabel} aria-hidden="true">
+                    {m.label}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className={styles.cardFoot}>
+              <span className="mono">
+                {project.role} · {project.months} months · team of {project.teamCount}
+              </span>
+              <span className="textLink">Read case study →</span>
+            </div>
+          </Link>
+        ))}
       </div>
     </section>
   );

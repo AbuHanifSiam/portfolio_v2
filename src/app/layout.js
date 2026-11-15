@@ -1,51 +1,67 @@
+import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import CursorCanvas from "@/components/CursorCanvas/CursorCanvas";
-import ChatHead from "@/components/ChatHead/ChatHead";
+
+const display = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: ["500", "700", "800"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const body = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const SITE_TITLE = "Md. Abu Hanif Siam | Software Project Manager";
+const SITE_DESCRIPTION =
+  "Software Project Manager and Certified Scrum Product Owner. I take over stalled software projects and get them shipping again. Four products delivered, three live today.";
 
 export const metadata = {
-  title: "Md. Abu Hanif Siam | Software Project Manager",
-  description:
-    "Portfolio of Md. Abu Hanif Siam — Software Project Manager specializing in Agile delivery, rescuing stalled projects, and shipping software that matters.",
+  metadataBase: new URL("https://abuhanifsiam.com"),
+  title: {
+    default: SITE_TITLE,
+    template: "%s | Md. Abu Hanif Siam",
+  },
+  description: SITE_DESCRIPTION,
   keywords: [
     "Software Project Manager",
+    "Certified Scrum Product Owner",
+    "CSPO",
     "Agile",
     "Scrum",
-    "Project Management",
+    "Project rescue",
     "Md Abu Hanif Siam",
-    "Portfolio",
   ],
   authors: [{ name: "Md. Abu Hanif Siam" }],
   openGraph: {
-    title: "Md. Abu Hanif Siam | Software Project Manager",
-    description:
-      "I turn chaos into shipped products. Agile PM specializing in rescuing stalled projects and delivering software on time.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     type: "website",
     locale: "en_US",
+    images: [{ url: "/images/profile.jpg", width: 650, height: 650, alt: "Md. Abu Hanif Siam" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Md. Abu Hanif Siam | Software Project Manager",
-    description:
-      "I turn chaos into shipped products. Agile PM specializing in rescuing stalled projects.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/images/profile.jpg"],
   },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-      </head>
-      <body>
-        <CursorCanvas />
-        {children}
-        <ChatHead />
-      </body>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

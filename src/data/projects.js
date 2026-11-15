@@ -1,192 +1,374 @@
+/**
+ * Project data for the case study grid and detail pages.
+ *
+ * Shape per project:
+ *  id, name, logo, liveUrl, status ('live' | 'handed-over')
+ *  tag            short engagement type shown as the card eyebrow
+ *  role, months, teamCount, team (string), client, stack, tools
+ *  summary        two-sentence card copy
+ *  highlights     three {value,label} metrics shown on the card and page header
+ *  headline       one-sentence situation statement used as the detail page h1
+ *  intro          detail page sub-headline
+ *  handover       paragraphs: what was inherited
+ *  steps          ordered {title, body}: what changed, in sequence
+ *  shippedIntro   paragraph opening the results section
+ *  outcomes       {value,label} metrics for the results grid
+ *  deliverables   checklist
+ *  websiteImages / mobileImages  showcase screenshots with captions
+ */
 export const projects = [
   {
     id: 'case-easygig',
     name: 'EasyGig',
-    icon: '🛒',
     logo: '/images/projects/logo-easygig.png',
-    gradient: 'linear-gradient(135deg, #3389f2 0%, #7b61ff 100%)',
-    // Public/live URL for this project. Leave empty ('') to hide the "View Live Project" button.
     liveUrl: 'https://easygigjunk.com/',
-    description:
-      'Comprehensive gig management ecosystem streamlining freelancer and client interactions through automated workflows.',
-    metrics: ['Rescued Stalled Product', '3 Apps Shipped', 'Agile from Scratch'],
+    status: 'live',
+    tag: 'Rescue',
     role: 'Project Manager',
-    duration: '12 Months (Contract / Rescue)',
-    client: 'US_based',
-    teamSize: '2 Software Engineers, 1 UX Designer, 1 QA Engineer, 1 Project Manager',
+    roleNote: 'contract, rescue',
+    months: 12,
+    teamCount: 5,
+    team: '2 engineers · 1 UX designer · 1 QA · me',
+    client: 'US-based junk removal startup',
+    stack: 'GraphQL microservices · React · React Native · CI/CD',
+    tools: 'Jira · Confluence · Figma · GitHub',
+    summary:
+      'Junk-hauling marketplace inherited mid-flight with live bugs driving customers away. Moved the team from loose Kanban to two-week Scrum and stabilised the product.',
+    highlights: [
+      { value: '85%', label: 'critical bugs cleared in 3 sprints' },
+      { value: '40→90%', label: 'sprint completion by sprint 4' },
+      { value: '3', label: 'apps shipped: web, iOS, Android' },
+    ],
+    headline: 'A junk-hauling marketplace that arrived half-built and bleeding customers.',
+    intro:
+      'Twelve months as the contract project manager for a US client. Inherited mid-flight, stabilised in three sprints, then shipped the web storefront and two mobile apps on a two-week cadence.',
+    headerMetrics: [
+      { value: '85%', label: 'of critical and high-severity bugs closed within the first 3 sprints' },
+      { value: '40 → 90%', label: 'sprint completion rate by sprint 4, after moving from Kanban to Scrum' },
+      { value: '60%', label: 'reduction in weekly customer churn after the stabilised release' },
+      { value: '3', label: 'apps shipped: web storefront, customer app, hauler app' },
+    ],
+    handoverTitle: 'Many features started, none finished, and live bugs driving bounce.',
+    handover: [
+      'EasyGig came to me from a previous team that had opened work on several features in parallel and completed none of them. Customers were hitting scheduling bugs on the live site, bounce rates were high, and the client was watching bookings fall each week.',
+      'The work ran on an unstructured Kanban board with no sprint, no definition of done, and no single view of what was actually in progress. The first priority was not new features. It was to stop losing customers, understand the codebase, and give the client a delivery rhythm they could trust.',
+    ],
+    stepsTitle: 'A rescue protocol, in order.',
+    stepsIntro:
+      'These ran as a sequence, each one gating the next. Skipping ahead to feature work before the cadence held was the mistake the previous team had made.',
+    steps: [
+      {
+        title: 'Technical audit and triage',
+        body: 'Inventoried every in-progress feature and ranked live bugs by customer impact. Engineering focus moved entirely to the scheduling and payment defects that were causing drop-off.',
+      },
+      {
+        title: 'Kanban to Scrum',
+        body: 'Rebuilt the Jira backlog from scratch, set two-week sprints with a written definition of done, and ran daily standups. The client got a sprint review every other Friday instead of ad-hoc updates.',
+      },
+      {
+        title: 'Design signed off before development',
+        body: 'Logic changes driven by live feedback had to be finalised in Figma before entering a sprint. This closed the scope creep that had kept features perpetually open.',
+      },
+      {
+        title: 'Edge cases mapped with engineering',
+        body: 'Sat with the engineers to map haul scheduling, pricing and payout flows end to end, so QA had explicit test cases before each release instead of discovering gaps in production.',
+      },
+    ],
+    shippedTitle: 'A stable platform and a business that could count on it.',
+    shippedIntro:
+      'Once the cadence held, the platform started producing the numbers the client had been waiting for. Bookings returned to a steady seven to ten hauls a week with a sustainable per-haul revenue floor above $150, and the weekly hauler payroll went from manual processing to fully automated with zero payout errors.',
+    outcomes: [
+      { value: '7–10', label: 'hauls booked per week once scheduling bugs were resolved' },
+      { value: '$150+', label: 'minimum per-haul value after repackaging services and pricing' },
+      { value: '100%', label: 'of weekly hauler payroll automated, manual payouts eliminated' },
+      { value: '0', label: 'payout errors after automation went live' },
+    ],
+    deliverables: [
+      'Prioritised product backlog in Jira',
+      'Sprint cadence: planning, standups, retros, reviews',
+      'GraphQL-based microservices layer',
+      'Mobile-first responsive storefront',
+      'Automated CI/CD pipeline',
+      'Customer and hauler mobile apps',
+    ],
     websiteImages: [
-      '/images/projects/case-easygig-desktop-landing.png',
-      '/images/projects/case-easygig-desktop-services.png',
-      '/images/projects/case-easygig-desktop-haul-details.png',
-      '/images/projects/case-easygig-desktop-haul-items.png',
-      '/images/projects/case-easygig-desktop-scheduled.png'
+      { src: '/images/projects/case-easygig-desktop-landing.png', caption: 'Landing page and instant quote flow' },
+      { src: '/images/projects/case-easygig-desktop-services.png', caption: 'Service packages and pricing' },
+      { src: '/images/projects/case-easygig-desktop-haul-details.png', caption: 'Haul details, the screen where the scheduling bugs used to live' },
+      { src: '/images/projects/case-easygig-desktop-haul-items.png', caption: 'Itemised haul contents' },
+      { src: '/images/projects/case-easygig-desktop-scheduled.png', caption: 'Scheduled hauls overview' },
     ],
     mobileImages: [
-      '/images/projects/case-easygig-mobile-overdue-alert.png',
-      '/images/projects/case-easygig-mobile-active-hauls.png',
-      '/images/projects/case-easygig-mobile-notifications.png',
-      '/images/projects/case-easygig-mobile-haul-details.png',
-      '/images/projects/case-easygig-mobile-incomplete-hauls.png'
+      { src: '/images/projects/case-easygig-mobile-overdue-alert.png', caption: 'Overdue haul alert' },
+      { src: '/images/projects/case-easygig-mobile-active-hauls.png', caption: 'Active hauls' },
+      { src: '/images/projects/case-easygig-mobile-notifications.png', caption: 'Real-time notifications' },
+      { src: '/images/projects/case-easygig-mobile-haul-details.png', caption: 'Haul details' },
+      { src: '/images/projects/case-easygig-mobile-incomplete-hauls.png', caption: 'Incomplete hauls' },
     ],
-    deliverables: [
-      'Prioritized product backlog in Jira',
-      'Sprint cadence (planning, daily standups, retrospectives)',
-      'GraphQL-based microservices architecture layer',
-      'Mobile-first responsive storefront interface',
-      'Automated CI/CD integration pipeline'
-    ],
-    challenge: `EasyGig was struggling with high customer bounce rates due to critical live bugs. The platform was handed over mid-flight from a previous team that had initiated multiple features but completed none.
-                The immediate priority was stopping the loss of live customers, conducting a full codebase audit, and establishing predictable delivery cadences to replace unstructured Kanban workflows.`,
-    strategy: `Upon inheriting the project, I instituted a strict project rescue protocol:
-                1. **Technical Audit & Triage**: Executed a comprehensive audit of all in-progress features. Shifted engineering focus to isolating and resolving critical live bugs to stabilize the customer experience.
-                2. **Agile Scrum Implementation**: Migrated the infrastructure from Kanban to Scrum. Restructured the Jira backlog, established strict two-week sprints, and instituted daily standups to regain timeline control.
-                3. **Design-to-Dev Pipeline**: Implemented a strict gateway where logic changes (driven by live feedback) had to be finalized in design before entering a sprint, eliminating scope creep.
-                4. **Technical Logic Facilitation**: Mapped out complex logical flows and edge cases with the engineering team, ensuring robust testing protocols were established before deployment.`,
-    results: `Post-stabilization, the platform began delivering measurable business outcomes:
-                - **7–10 Weekly Hauls Booked**: Consistent booking volume restored after resolving critical scheduling bugs that were causing customer drop-off.
-                - **$150+ Min Per Haul Value**: Established a sustainable per-haul revenue floor through improved service packaging and pricing logic.
-                - **100% Automated Payroll**: Fully automated the weekly hauler payroll rollout, eliminating manual payment processing and reducing payout errors to zero.
-                - **85% Bug Backlog Cleared**: Resolved 85% of critical and high-severity bugs within the first 3 sprints, stabilizing the core customer experience.
-                - **Sprint Velocity**: Increased sprint completion rate from ~40% to 90%+ by sprint 4 through Scrum adoption and WIP limits.
-                - **Customer Churn Reduced**: Reduced weekly customer churn by 60% after deploying the stabilized platform with real-time notifications and haul tracking.`
-  },
-  {
-    id: 'case-jeter-ai',
-    name: 'Jeter AI',
-    icon: '💘',
-    logo: '/images/projects/logo-jeter-ai.png',
-    gradient: 'linear-gradient(135deg, #e040fb 0%, #7c4dff 100%)',
-    // Public/live URL for this project. Leave empty ('') to hide the "View Live Project" button.
-    liveUrl: 'https://jeter.ai/',
-    description:
-      'AI-powered matchmaking platform that digitizes in-person speed dating events with compatibility testing and intelligent video chat.',
-    metrics: ['AI Matchmaking Engine', 'Live Video Dating', 'Full Lifecycle Delivery'],
-    role: 'Project Coordinator',
-    duration: '6 Months',
-    client: 'US-based Startup',
-    teamSize: '(1 Frontend, 1 Backend, 1 QA, 1 UI/UX Designer, 1 Project Coordinator)',
-    websiteImages: [
-      '/images/projects/case-jeter-ai-desktop-home.png',
-      '/images/projects/case-jeter-ai-desktop-match-profile.png',
-      '/images/projects/case-jeter-ai-desktop-match-result.png',
-      '/images/projects/case-jeter-ai-desktop-speed-dating.png',
-      '/images/projects/case-jeter-ai-desktop-analytics.png'
-    ],
-    mobileImages: [],
-    deliverables: [
-      'AI compatibility scoring engine',
-      'Event organizer dashboard with scheduling and attendee management',
-      'Real-time 1-on-1 video chat module (WebRTC)',
-      'Compatibility test builder with shareable link system',
-      'AI-driven conversation prompts and question suggestions during video chat',
-      'User registration and event discovery portal',
-      'Post-event match results and analytics dashboard'
-    ],
-    challenge: `In the US, speed dating events are a popular way to meet potential partners — event planners organize in-person "5-minute dating" sessions where 20–30 participants rotate through rapid 1-on-1 conversations to find a match.
-                However, these events are geographically limited, capacity-constrained, and offer no data-driven insights into compatibility. Participants rely entirely on gut instinct during a brief 5-minute window with no preparation or follow-up analytics.
-                Jeter AI set out to digitize and supercharge this entire experience — bringing speed dating online with AI-powered compatibility analysis, intelligent conversation assistance, and scalable event management for organizers across the US.`,
-    strategy: `I coordinated the end-to-end delivery across a lean 5-person team, driving the product from concept to launch:
-                1. **Requirements Discovery & Event Flow Mapping**: Worked closely with the founder to map the real-world speed dating flow into a digital product — defining user journeys for event planners (create, schedule, manage events) and participants (register, take compatibility test, join video sessions).
-                2. **Compatibility Engine Coordination**: Facilitated the design of the AI compatibility test system. Users take a structured assessment and share a unique link with potential matches. The AI engine cross-analyzes both users' responses to generate a compatibility score and identify shared traits, values, and interests.
-                3. **AI-Assisted Video Chat Integration**: Coordinated the WebRTC-based 1-on-1 video chat module. During live sessions, the AI uses compatibility test results to surface real-time conversation prompts — suggesting questions, topics, and icebreakers tailored to the specific pairing.
-                4. **Sprint Management & QA Orchestration**: Ran structured two-week sprints with daily standups. Coordinated test cycles across the compatibility engine, video infrastructure, and event management flows to ensure a stable, bug-free launch.`,
-    results: `The platform launched successfully, bringing AI-powered speed dating to the US market:
-                - **Full Platform Delivered**: Shipped a complete matchmaking ecosystem — event creation, user registration, compatibility testing, and live AI-assisted video dating — within the 6-month timeline.
-                - **AI Compatibility Engine Live**: Deployed a working AI scoring system that analyzes paired test results and generates match compatibility percentages with trait breakdowns.
-                - **Real-Time AI Conversation Assist**: Launched in-session AI prompts that suggest context-aware questions and talking points during live video dates, reducing awkward silences and improving match quality.
-                - **Event Organizer Adoption**: Enabled event planners to create and manage virtual speed dating events with 20–30 participants per session, replicating the in-person format digitally.
-                - **Scalable Architecture**: Built on WebRTC with a microservices backend, supporting concurrent video sessions and real-time AI inference without performance degradation.
-                - **On-Time, On-Budget Delivery**: Completed all planned features across 12 sprints with zero scope overruns, maintaining 90%+ sprint completion velocity throughout.`
+    mobileCaption: 'Hauler app: active hauls, haul details, and the real-time notifications that replaced phone calls.',
   },
   {
     id: 'case-ops4team',
     name: 'Ops4Team',
-    icon: '📊',
     logo: '/images/projects/logo-ops4.png',
-    gradient: 'linear-gradient(135deg, #ff5f29 0%, #ff8f6b 100%)',
-    // Public/live URL for this project. Leave empty ('') to hide the "View Live Project" button.
     liveUrl: 'https://ops4.6sensehq.com/sign-in',
-    description:
-      'Internal operations tool designed to maximize team productivity through visual project mapping and resource allocation.',
-    metrics: ['Internal Ops Digitized', 'Team Efficiency Tool', 'PO-Led Delivery'],
+    status: 'live',
+    tag: 'Zero to launch · Product Owner',
     role: 'Product Owner',
-    duration: '1 Year (Initiation to Launch)',
-    client: '6sense',
-    teamSize: '(2 Frontend, 2 Backend, 2 QA, 2 UX Designer, 2 Project Coordinator, 1 Product Owner)',
-    websiteImages: [
-      '/images/projects/case-ops4team-desktop-1.png',
-      '/images/projects/case-ops4team-desktop-2.png',
-      '/images/projects/case-ops4team-desktop-3.png',
-      '/images/projects/case-ops4team-desktop-4.png',
-      '/images/projects/case-ops4team-desktop-5.png'
+    roleNote: 'initiation to launch',
+    months: 12,
+    teamCount: 11,
+    team: '2 frontend · 2 backend · 2 QA · 2 UX · 2 coordinators · me',
+    client: '6sense (internal)',
+    stack: 'React · NestJS · desktop activity tracker · Jira API',
+    tools: 'Jira · Confluence · Figma',
+    summary:
+      'Internal operations platform replacing four paid tools: time tracking, Jira metrics, HR leave and payroll in one executive dashboard. I owned it from SRS to launch.',
+    highlights: [
+      { value: '40+', label: 'daily users in month one' },
+      { value: '4 → 1', label: 'third-party tools consolidated' },
+      { value: '6', label: 'modules shipped on plan' },
     ],
-    mobileImages: [],
+    headline: 'Four paid tools, no single source of truth, and an executive team flying blind.',
+    intro:
+      'Twelve months as product owner on an internal platform built from scratch: time tracking, Jira performance metrics, HR leave and payroll, brought into one dashboard for engineering, HR and leadership.',
+    headerMetrics: [
+      { value: '40+', label: 'active daily users across engineering, HR and executives in the first month' },
+      { value: '4 → 1', label: 'fragmented third-party tools replaced by one proprietary platform' },
+      { value: '3×', label: 'faster weekly reporting, from ~3 hours of manual aggregation to instant' },
+      { value: '99%+', label: 'accuracy reconciling automated time tracking against payroll' },
+    ],
+    handoverTitle: 'Management had the data, spread across tools that did not talk to each other.',
+    handover: [
+      'Employee time tracking, project status and HR leave lived in separate subscriptions with separate logins. Producing a weekly status report meant someone spending an afternoon copying numbers between them.',
+      'The brief was to architect a proprietary internal platform from scratch that could handle everything from developer idle-time at the micro level to portfolio health at the executive level, securely and in one place.',
+    ],
+    stepsTitle: 'From executive discovery to a unified build.',
+    stepsIntro:
+      'I led the full lifecycle from discovery to deployment. Each stage produced a written artefact the next one depended on.',
+    steps: [
+      {
+        title: 'Executive discovery and SRS',
+        body: 'Ran requirements sessions with the CTO and HR leadership and translated them into a developer-ready Software Requirements Specification.',
+      },
+      {
+        title: 'Complex logic facilitation',
+        body: 'Facilitated architecture sessions with senior engineers to define how desktop tracker data would merge with Jira performance metrics.',
+      },
+      {
+        title: 'Agile build orchestration',
+        body: 'Configured the Jira workspace and ran strict two-week Scrum sprints to keep the React and NestJS teams aligned on one release train.',
+      },
+      {
+        title: 'Feature consolidation',
+        body: 'Coordinated the integration of project dashboards, time-tracking APIs and HR modules into a single UI with role-based access control.',
+      },
+    ],
+    shippedTitle: 'One platform, adopted in the first month.',
+    shippedIntro:
+      'The platform launched on schedule and replaced the paid tools outright. Six core modules shipped within the planned timeline with no scope overrun.',
+    outcomes: [
+      { value: '6', label: 'core modules shipped within the planned timeline' },
+      { value: '0', label: 'scope overruns across the build' },
+      { value: '100%', label: 'of operational workflows consolidated into one platform' },
+      { value: '1', label: 'executive dashboard with real-time portfolio health and utilisation' },
+    ],
     deliverables: [
-      'Software Requirements Specification (SRS) document',
+      'Software Requirements Specification (SRS)',
       'Unified executive dashboard (React + NestJS)',
       'Desktop activity tracker integration layer',
       'Jira performance metrics aggregation engine',
       'HR leave management and payroll module',
-      'Role-based access control (RBAC) system'
+      'Role-based access control (RBAC)',
     ],
-    challenge: `Management lacked a single source of truth, relying on a fragmented and expensive suite of third-party tools to handle employee time-tracking, project statuses, and HR leave management.
-                The objective was to architect a proprietary internal platform from scratch, securely handling complex data from micro-level developer idle-time to macro-level portfolio health for the executive team.`,
-    strategy: `I led the full lifecycle from discovery to deployment, executing the following management framework:
-                1. **Executive Discovery & SRS**: Spearheaded requirements gathering with the CTO and HR leadership. Translated business needs into a developer-ready Software Requirements Specification (SRS).
-                2. **Complex Logic Facilitation**: Facilitated architectural planning sessions with senior engineers to define complex algorithms for merging desktop tracker data with Jira performance metrics.
-                3. **Agile Build Orchestration**: Managed the end-to-end execution. Configured Jira workspaces and maintained strict two-week Scrum sprints to keep React and NestJS teams aligned.
-                4. **Feature Consolidation**: Successfully coordinated the integration of disparate modules, client project dashboards, time-tracking APIs, and HR systems, into a single unified UI.`,
-    results: `The platform launched successfully and delivered immediate operational value:
-                - **40+ Active Daily Users**: Achieved consistent daily adoption across engineering, HR, and executive teams within the first month.
-                - **100% SaaS Cost Consolidation**: Eliminated reliance on 4+ fragmented third-party tools, consolidating all operational workflows into a single proprietary platform.
-                - **Unified Visibility**: Delivered a cross-department executive dashboard providing real-time portfolio health, team utilization, and project status at a glance.
-                - **3x Faster Reporting**: Reduced weekly status report generation from ~3 hours of manual aggregation to instant automated summaries.
-                - **On-Time Delivery**: Shipped all 6 core modules within the planned 8-month timeline with zero scope overruns.
-                - **Data Accuracy**: Achieved 99%+ accuracy in automated time-tracking reconciliation against manual payroll records.`
+    websiteImages: [
+      { src: '/images/projects/case-ops4team-desktop-1.png', caption: 'Executive dashboard' },
+      { src: '/images/projects/case-ops4team-desktop-2.png', caption: 'Team utilisation view' },
+      { src: '/images/projects/case-ops4team-desktop-3.png', caption: 'Project status board' },
+      { src: '/images/projects/case-ops4team-desktop-4.png', caption: 'Time tracking reconciliation' },
+      { src: '/images/projects/case-ops4team-desktop-5.png', caption: 'HR leave management' },
+    ],
+    mobileImages: [],
+  },
+  {
+    id: 'case-jeter-ai',
+    name: 'Jeter AI',
+    logo: '/images/projects/logo-jeter-ai.png',
+    liveUrl: 'https://jeter.ai/',
+    status: 'live',
+    tag: 'Full lifecycle',
+    role: 'Project Coordinator',
+    roleNote: 'concept to launch',
+    months: 6,
+    teamCount: 5,
+    team: '1 frontend · 1 backend · 1 QA · 1 UI/UX designer · me',
+    client: 'US-based startup',
+    stack: 'WebRTC video · microservices backend · AI compatibility engine',
+    tools: 'Jira · Figma · GitHub',
+    summary:
+      'Speed-dating events moved online: compatibility scoring, organiser dashboard and live video with AI conversation prompts. Coordinated a five-person team from concept to launch.',
+    highlights: [
+      { value: '12', label: 'sprints, no scope overrun' },
+      { value: '20–30', label: 'participants per live event' },
+      { value: '7', label: 'deliverables, all launched' },
+    ],
+    headline: 'In-person speed dating, rebuilt as an online product with an AI in the room.',
+    intro:
+      'Six months coordinating a lean five-person team from the founder’s concept to a launched platform: event management for organisers, compatibility testing for participants, and live video dates with AI-suggested conversation prompts.',
+    headerMetrics: [
+      { value: '12', label: 'two-week sprints completed with zero scope overruns' },
+      { value: '90%+', label: 'sprint completion velocity maintained throughout' },
+      { value: '20–30', label: 'participants per virtual event, matching the in-person format' },
+      { value: '7', label: 'planned deliverables, all shipped within the 6-month window' },
+    ],
+    handoverTitle: 'A popular format with a hard ceiling.',
+    handover: [
+      'In the US, speed dating events put 20 to 30 people through rapid five-minute conversations to find a match. They work, but they are limited by geography and room size, and participants get no data to go on beyond gut instinct in a five-minute window.',
+      'Jeter AI set out to bring the whole format online: compatibility analysis before the event, intelligent conversation assistance during it, and scalable event management for organisers across the country.',
+    ],
+    stepsTitle: 'Mapping a real-world ritual into a product.',
+    stepsIntro:
+      'I coordinated end-to-end delivery. The sequence mattered because the video module depended on the compatibility engine, which depended on getting the event flow right first.',
+    steps: [
+      {
+        title: 'Requirements discovery and event flow mapping',
+        body: 'Worked with the founder to map the physical event into user journeys for organisers (create, schedule, manage) and participants (register, test, join sessions).',
+      },
+      {
+        title: 'Compatibility engine coordination',
+        body: 'Facilitated the design of a structured assessment with a shareable link, where the engine cross-analyses two sets of answers into a score with shared traits and values.',
+      },
+      {
+        title: 'AI-assisted video chat integration',
+        body: 'Coordinated the WebRTC one-on-one module, where compatibility results drive real-time prompts: questions, topics and icebreakers tailored to the pairing.',
+      },
+      {
+        title: 'Sprint management and QA orchestration',
+        body: 'Ran two-week sprints with daily standups and coordinated test cycles across the engine, the video infrastructure and the event flows ahead of launch.',
+      },
+    ],
+    shippedTitle: 'Launched complete, on time, on budget.',
+    shippedIntro:
+      'The full matchmaking ecosystem shipped inside the six-month timeline: event creation, registration, compatibility testing and live AI-assisted video dating, on an architecture that handles concurrent sessions and real-time inference.',
+    outcomes: [
+      { value: 'Live', label: 'AI scoring engine producing compatibility percentages with trait breakdowns' },
+      { value: 'Live', label: 'in-session AI prompts suggesting context-aware questions during video dates' },
+      { value: 'On time', label: 'all planned features across 12 sprints with zero scope overruns' },
+      { value: 'Scalable', label: 'WebRTC plus microservices supporting concurrent sessions without degradation' },
+    ],
+    deliverables: [
+      'AI compatibility scoring engine',
+      'Event organiser dashboard with scheduling and attendee management',
+      'Real-time one-on-one video chat module (WebRTC)',
+      'Compatibility test builder with shareable links',
+      'AI-driven conversation prompts during video chat',
+      'User registration and event discovery portal',
+      'Post-event match results and analytics dashboard',
+    ],
+    websiteImages: [
+      { src: '/images/projects/case-jeter-ai-desktop-home.png', caption: 'Home and event discovery' },
+      { src: '/images/projects/case-jeter-ai-desktop-match-profile.png', caption: 'Match profile' },
+      { src: '/images/projects/case-jeter-ai-desktop-match-result.png', caption: 'Compatibility result with trait breakdown' },
+      { src: '/images/projects/case-jeter-ai-desktop-speed-dating.png', caption: 'Live speed-dating session' },
+      { src: '/images/projects/case-jeter-ai-desktop-analytics.png', caption: 'Organiser analytics' },
+    ],
+    mobileImages: [],
   },
   {
     id: 'case-6sense',
-    name: '6sense Website',
-    icon: '🏥',
+    name: '6sense website',
     logo: '/images/projects/logo-6sense.png',
-    gradient: 'linear-gradient(135deg, #00c9a7 0%, #3389f2 100%)',
-    // Public/live URL for this project. Leave empty ('') to hide the "View Live Project" button.
     liveUrl: 'https://www.6sensehq.com/',
-    description:
-      'Maintained and optimized the flagship digital presence for a leading technical services firm.',
-    metrics: ['Brand Presence Built', 'SEO Optimized', 'Zero-Dev Handover'],
+    status: 'handed-over',
+    tag: 'Marketing site · Product Owner',
     role: 'Product Owner',
-    duration: '4 Months',
-    client: '6sense',
-    teamSize: '(1 Remote BA, 1 Backend, 1 Frontend, 1 QA, 1 UI/UX Designer, 1 SEO, 1 Product Owner)',
-    websiteImages: [
-      '/images/projects/case-6sense-desktop-hero.png',
-      '/images/projects/case-6sense-desktop-menu.png',
-      '/images/projects/case-6sense-desktop-blog.png',
-      '/images/projects/case-6sense-desktop-contact.png'
+    roleNote: 'discovery to handover',
+    months: 4,
+    teamCount: 7,
+    team: '1 remote BA · 1 backend · 1 frontend · 1 QA · 1 UI/UX · 1 SEO · me',
+    client: '6sense (internal)',
+    stack: 'Next.js · headless CMS · Google Analytics · Hotjar',
+    tools: 'Jira · Confluence · Figma',
+    summary:
+      'A services firm with no web presence. Ran discovery, information architecture and a Next.js plus headless CMS build, then handed the site to marketing with no developer dependency.',
+    highlights: [
+      { value: '90+', label: 'Lighthouse on core pages' },
+      { value: '5+', label: 'keywords on page one in 3 months' },
+      { value: '0', label: 'dev tickets needed to publish' },
     ],
-    mobileImages: [],
+    headline: 'A technical services firm with no website, losing bids to firms that had one.',
+    intro:
+      'Four months as product owner for 6sense’s first digital presence: discovery with leadership, information architecture for lead conversion, a Next.js and headless CMS build, and a handover that left marketing fully independent.',
+    headerMetrics: [
+      { value: '90+', label: 'Lighthouse scores for performance, accessibility and SEO on all core pages' },
+      { value: '5+', label: 'target service keywords on page one of Google within 3 months' },
+      { value: '6 wks', label: 'to the first qualified inbound inquiries attributed to organic search' },
+      { value: '50%', label: 'less pitch preparation time for sales with a shareable case study portfolio' },
+    ],
+    handoverTitle: 'No website, no portfolio, no inbound.',
+    handover: [
+      '6sense had no company website, no digital portfolio and no structured way to show expertise to prospective clients in the US and Europe. The sales team had no collateral for outbound, inbound leads did not exist, and competitive bids were going to firms with stronger visibility.',
+      'The goal was a site that worked as both a marketing engine and a credibility anchor for enterprise client acquisition, built from scratch and maintainable without developers.',
+    ],
+    stepsTitle: 'Discovery, architecture, build, launch.',
+    stepsIntro:
+      'I owned the end-to-end delivery. Messaging came first, because the information architecture and the SEO plan both depended on it.',
+    steps: [
+      {
+        title: 'Stakeholder discovery and content strategy',
+        body: 'Ran workshops with leadership to define the brand narrative, US and European audience personas, and the service differentiators that shaped the messaging architecture.',
+      },
+      {
+        title: 'Information architecture and UX',
+        body: 'Worked with the UI/UX designer to map user journeys for lead conversion: service pages, case studies and calls to action structured for engagement.',
+      },
+      {
+        title: 'Agile build management',
+        body: 'Ran two-week sprints with a Next.js frontend and headless CMS backend, a prioritised backlog, and weekly stakeholder demos.',
+      },
+      {
+        title: 'SEO and launch optimisation',
+        body: 'Partnered with the SEO specialist on technical SEO, schema markup, Core Web Vitals, keyword-targeted content and analytics instrumentation before go-live.',
+      },
+    ],
+    shippedTitle: 'A storefront the business could run on its own.',
+    shippedIntro:
+      'The site launched on schedule and started driving business development within weeks. Because every page is CMS-managed, marketing publishes without a developer in the loop.',
+    outcomes: [
+      { value: '1st', label: 'digital storefront for 6sense in the US and European markets' },
+      { value: 'Inbound', label: 'qualified inquiries within six weeks, attributed to organic search' },
+      { value: '0', label: 'developer involvement needed for marketing to publish content' },
+      { value: '90+', label: 'Lighthouse across performance, accessibility and SEO' },
+    ],
     deliverables: [
       'Fully responsive corporate website (Next.js + CMS)',
-      'SEO strategy and implementation (on-page + technical)',
+      'SEO strategy and implementation, on-page and technical',
       'Service portfolio pages with case study showcases',
       'Lead capture forms with CRM integration',
       'Blog and thought leadership content hub',
-      'Analytics dashboard (Google Analytics + Hotjar)'
+      'Analytics dashboard (Google Analytics + Hotjar)',
     ],
-    challenge: `6sense had no online presence — no company website, no digital portfolio, and no structured way to showcase expertise to prospective clients in the US and European markets.
-                Without a professional digital footprint, the sales team had no collateral for outbound campaigns, inbound leads were nonexistent, and the company was losing competitive bids to firms with stronger brand visibility. The goal was to build a high-impact website from scratch that could serve as both a marketing engine and a credibility anchor for enterprise client acquisition.`,
-    strategy: `I owned the end-to-end delivery of the website, from discovery to launch:
-                1. **Stakeholder Discovery & Content Strategy**: Conducted workshops with leadership to define the brand narrative, target audience personas (US & Europe), and key service differentiators to shape the site's messaging architecture.
-                2. **Information Architecture & UX**: Collaborated with the UI/UX designer to map user journeys optimized for lead conversion — structuring service pages, case studies, and CTAs for maximum engagement.
-                3. **Agile Build Management**: Ran two-week sprints with the dev team (React/Next.js frontend, headless CMS backend), maintaining a prioritized backlog and weekly stakeholder demos to ensure alignment.
-                4. **SEO & Launch Optimization**: Partnered with the SEO specialist to implement technical SEO (schema markup, Core Web Vitals, sitemap), keyword-targeted content, and analytics instrumentation before go-live.`,
-    results: `The website launched on schedule and immediately began driving business development:
-                - **Brand Presence Established**: Launched a professional, SEO-optimized website — giving 6sense its first-ever digital storefront in the US and European markets.
-                - **Inbound Lead Generation**: Generated qualified inbound inquiries within the first 6 weeks of launch, directly attributed to organic search traffic.
-                - **SEO Performance**: Achieved first-page Google rankings for 5+ target service keywords within 3 months of launch.
-                - **Sales Enablement**: Armed the sales team with a shareable portfolio of case studies and service pages, reducing pitch preparation time by 50%.
-                - **Zero-Dev Handover**: Delivered a fully CMS-managed site, enabling the marketing team to publish content independently without developer involvement.
-                - **Page Performance**: Achieved 90+ Lighthouse scores across Performance, Accessibility, and SEO on all core pages.`
-  }
+    websiteImages: [
+      { src: '/images/projects/case-6sense-desktop-hero.png', caption: 'Homepage hero' },
+      { src: '/images/projects/case-6sense-desktop-menu.png', caption: 'Service navigation' },
+      { src: '/images/projects/case-6sense-desktop-blog.png', caption: 'Blog and thought leadership hub' },
+      { src: '/images/projects/case-6sense-desktop-contact.png', caption: 'Lead capture' },
+    ],
+    mobileImages: [],
+  },
 ];
+
+export function getProject(id) {
+  return projects.find((p) => p.id === id) ?? null;
+}
+
+export function getNextProject(id) {
+  const index = projects.findIndex((p) => p.id === id);
+  if (index === -1) return null;
+  return projects[(index + 1) % projects.length];
+}
+
+export function toDisplayDomain(url) {
+  if (!url) return '';
+  return url.replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0];
+}

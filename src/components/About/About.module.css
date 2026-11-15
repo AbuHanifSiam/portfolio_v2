@@ -1,268 +1,122 @@
-/* ── Section ── */
 .section {
-  padding: 8rem 1.5rem;
-  background: transparent;
-  position: relative;
-  overflow: hidden;
+  border-top: 1px solid var(--line);
+  background: var(--bg-alt);
 }
 
-.glowBg {
-  position: absolute;
-  top: 30%;
-  right: -10%;
-  width: 400px;
-  height: 400px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 95, 41, 0.08) 0%, transparent 70%);
-  filter: blur(40px);
-  z-index: 0;
-  pointer-events: none;
+.inner {
+  padding-top: var(--section-y);
+  padding-bottom: var(--section-y);
+  display: flex;
+  flex-direction: column;
+  gap: 1.375rem;
 }
 
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
+/* The eyebrow sits above the grid so the heading and the card start on the same line. */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: stretch;
 }
 
-/* ── Header ── */
-.header {
-  text-align: center;
-  margin-bottom: 4.5rem;
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.375rem;
+  height: 100%;
 }
 
 .title {
-  font-family: "Bricolage Grotesque", sans-serif;
-  font-size: clamp(2rem, 4vw, 3rem);
-  color: #ffffff;
-  margin: 0 0 0.75rem;
+  font-size: var(--fs-h2);
 }
 
-.subtitle {
-  font-family: "Inter", sans-serif;
-  font-size: 1.1rem;
-  color: #94949e;
-  margin: 0 auto;
-  text-align: center;
-  max-width: 600px;
+.para {
+  font-size: 1.0625rem;
+  line-height: 1.7;
 }
 
-/* ── Layout Grid ── */
-.grid {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 4rem;
-  align-items: start;
+.tags {
+  display: flex;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 0.5rem;
 }
 
-/* ── Story Column (Left) ── */
-.story {
+.rail {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-}
-
-.storyTitle {
-  font-family: "Bricolage Grotesque", sans-serif;
-  font-size: 1.75rem;
-  color: #ffffff;
-  margin: 0 0 0.5rem;
-  font-weight: 700;
-}
-
-.paragraph {
-  font-family: "Inter", sans-serif;
-  font-size: 1.05rem;
-  line-height: 1.75;
-  color: #94949e;
-  margin: 0;
-}
-
-/* ── Highlight Card (Right) ── */
-.highlightCard {
-  position: relative;
-  background: rgba(255, 95, 41, 0.02);
-  border: 1px solid rgba(255, 95, 41, 0.1);
-  border-radius: 24px;
-  padding: 2.5rem;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+  height: 100%;
   overflow: hidden;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
 }
 
-.highlightCard:hover {
-  transform: translateY(-4px);
-  border-color: rgba(255, 95, 41, 0.25);
-  box-shadow: 0 15px 45px rgba(255, 95, 41, 0.08),
-    0 0 0 1px rgba(255, 95, 41, 0.12);
+.railHead {
+  padding: 1.125rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--surface-tint);
 }
 
-.glowBorder {
-  position: absolute;
-  inset: 0;
-  border-radius: 24px;
-  background: linear-gradient(135deg, rgba(255, 95, 41, 0.2), transparent, rgba(255, 95, 41, 0.1));
-  pointer-events: none;
-  z-index: 1;
+.railHeadLabel {
+  color: var(--text);
 }
 
-.cardContent {
-  position: relative;
-  z-index: 2;
+.row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--line);
+  align-items: start;
+  flex: 1;
+}
+
+.row > .mono {
+  padding-top: 3px;
+}
+
+.rowLabelNow {
+  color: var(--accent);
+}
+
+.rowBody {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  gap: 0.625rem;
 }
 
-/* ── SVG Badge Styling ── */
-.badgeWrapper {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1.75rem;
-}
-
-.cspoBadge {
-  position: relative;
-  z-index: 2;
-  width: 140px;
-  height: 140px;
-  object-fit: contain;
-  filter: drop-shadow(0 8px 24px rgba(255, 95, 41, 0.15));
-  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.highlightCard:hover .cspoBadge {
-  transform: scale(1.05) rotate(3deg);
-}
-
-/* Pulse Glow Behind Badge */
-.badgePulse {
-  position: absolute;
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
-  background: rgba(255, 95, 41, 0.15);
-  filter: blur(15px);
-  z-index: 1;
-  animation: pulseGlow 3s ease-in-out infinite;
-}
-
-@keyframes pulseGlow {
-  0% { transform: scale(0.9); opacity: 0.5; }
-  50% { transform: scale(1.15); opacity: 0.8; }
-  100% { transform: scale(0.9); opacity: 0.5; }
-}
-
-/* ── Badge Meta Details ── */
-.badgeMeta {
-  margin-bottom: 2rem;
-}
-
-.certLabel {
-  font-family: "Inter", sans-serif;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #ff5f29;
-  letter-spacing: 2px;
-  display: block;
-  margin-bottom: 0.5rem;
-}
-
-.certName {
-  font-family: "Bricolage Grotesque", sans-serif;
-  font-size: 1.4rem;
-  font-weight: 800;
-  color: #ffffff;
-  line-height: 1.25;
-  margin: 0 0 0.85rem;
-}
-
-.certDesc {
-  font-family: "Inter", sans-serif;
-  font-size: 0.95rem;
-  color: #94949e;
-  line-height: 1.6;
-  margin: 0;
-}
-
-/* ── Competencies List ── */
-.competencies {
-  width: 100%;
-  text-align: left;
-  border-top: 1px solid rgba(255, 95, 41, 0.1);
-  padding-top: 1.75rem;
-}
-
-.compTitle {
-  font-family: "Bricolage Grotesque", sans-serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin: 0 0 1rem;
-  letter-spacing: 0.5px;
-}
-
-.compList {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.rowItem {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.25rem;
 }
 
-.compItem {
-  font-family: "Inter", sans-serif;
-  font-size: 0.88rem;
+.rowTitle {
+  font-weight: 600;
+}
+
+.rowDetail {
+  font-size: 0.875rem;
+  color: var(--text-muted);
   line-height: 1.5;
-  color: #94949e;
-  display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
 }
 
-.compCheck {
-  color: #ff5f29;
-  font-weight: bold;
-  flex-shrink: 0;
-}
-
-/* ── Tablet ── */
-@media (max-width: 1023px) {
+@media (max-width: 900px) {
   .grid {
     grid-template-columns: 1fr;
-    gap: 3.5rem;
+    gap: 2rem;
   }
-
-  .highlightCard {
-    max-width: 600px;
-    margin: 0 auto;
-    width: 100%;
+  .rail,
+  .copy {
+    height: auto;
   }
 }
 
-/* ── Mobile ── */
-@media (max-width: 767px) {
-  .section {
-    padding: 5rem 1rem;
-  }
-
-  .highlightCard {
-    padding: 1.75rem 1.25rem;
-    border-radius: 20px;
-  }
-
-  .compTitle {
-    font-size: 0.9rem;
-  }
-
-  .compItem {
-    font-size: 0.825rem;
+@media (max-width: 480px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 0.375rem;
+    padding: 1rem 1.25rem;
   }
 }

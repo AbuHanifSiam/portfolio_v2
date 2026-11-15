@@ -1,125 +1,85 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { site } from '@/data/site';
 import styles from './Navbar.module.css';
 
 const NAV_LINKS = [
-  { label: 'About', href: '#about' },
-  { label: 'Journey', href: '#journey' },
   { label: 'Work', href: '#work' },
-  { label: 'Certificates', href: '#certificates' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Education', href: '#education' },
-  { label: 'Leadership', href: '#leadership' },
-  // { label: 'Testimonials', href: '#testimonials' },
+  { label: 'About', href: '#about' },
+  { label: 'Credentials', href: '#credentials' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll(); // check initial position
-
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Lock body scroll when mobile menu is open
-  useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = open ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
-  }, [mobileOpen]);
-
-  const handleNavClick = useCallback((e, href) => {
-    e.preventDefault();
-    setMobileOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, []);
-
-  const toggleMenu = useCallback(() => {
-    setMobileOpen((prev) => !prev);
-  }, []);
+  }, [open]);
 
   return (
-    <nav
-      id="navbar"
-      className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`}
-      role="navigation"
-      aria-label="Main navigation"
-    >
-      <div className={styles.inner}>
-        {/* Logo */}
-        <a href="#" className={styles.logo} aria-label="SIAM - Home">
-          SIAM<span className={styles.logoDot}>.</span>
-        </a>
+    <header className={styles.header}>
+      <nav className={`wrap ${styles.nav}`} aria-label="Main">
+        <Link href="/" className={styles.logo} aria-label="Siam, home">
+          Siam<span className={styles.logoDot}>.</span>
+        </Link>
 
-        {/* Desktop Nav Links */}
-        <ul className={styles.navLinks} role="list">
+        <ul className={styles.links}>
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
-              <a
-                id={`nav-link-${link.label.toLowerCase()}`}
-                href={link.href}
-                className={styles.navLink}
-                onClick={(e) => handleNavClick(e, link.href)}
-              >
+              <a href={link.href} className={styles.link}>
                 {link.label}
               </a>
             </li>
           ))}
         </ul>
 
-        {/* Hamburger Button */}
-        <button
-          id="navbar-hamburger"
-          className={`${styles.hamburger} ${mobileOpen ? styles.hamburgerOpen : ''}`}
-          onClick={toggleMenu}
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-nav-panel"
-        >
-          <span className={styles.hamburgerBar} />
-          <span className={styles.hamburgerBar} />
-          <span className={styles.hamburgerBar} />
-        </button>
-      </div>
+        <div className={styles.actions}>
+          <a href={site.calendly} target="_blank" rel="noopener noreferrer" className="btn btnPrimary btnSmall">
+            Book 30 minutes
+          </a>
+          <button
+            type="button"
+            className={`${styles.burger} ${open ? styles.burgerOpen : ''}`}
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+          >
+            <span />
+            <span />
+          </button>
+        </div>
+      </nav>
 
-      {/* Mobile Slide-Down Panel */}
-      <div
-        id="mobile-nav-panel"
-        className={`${styles.mobilePanel} ${mobileOpen ? styles.mobilePanelOpen : ''}`}
-        aria-hidden={!mobileOpen}
-      >
-        <ul className={styles.mobileNavLinks} role="list">
+      <div id="mobile-menu" className={`${styles.mobile} ${open ? styles.mobileOpen : ''}`} aria-hidden={!open}>
+        <ul className={styles.mobileList}>
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
-              <a
-                href={link.href}
-                className={styles.mobileNavLink}
-                onClick={(e) => handleNavClick(e, link.href)}
-                tabIndex={mobileOpen ? 0 : -1}
-              >
+              <a href={link.href} className={styles.mobileLink} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>
                 {link.label}
               </a>
             </li>
           ))}
+          <li>
+            <a
+              href={site.calendly}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btnPrimary"
+              style={{ width: '100%' }}
+              tabIndex={open ? 0 : -1}
+            >
+              Book 30 minutes
+            </a>
+          </li>
         </ul>
       </div>
-    </nav>
+    </header>
   );
 }
