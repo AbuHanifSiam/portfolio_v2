@@ -15,9 +15,9 @@ export default function Contact() {
             free and you leave with a written next step.
           </p>
           <div className={styles.ctas}>
-            <a href={site.calendly} target="_blank" rel="noopener noreferrer" className="btn btnPrimary">
+            {/* <a href={site.calendly} target="_blank" rel="noopener noreferrer" className="btn btnPrimary">
               Book a 30-minute call
-            </a>
+            </a> */}
             <a href={`mailto:${site.email}`} className="btn btnGhost">
               {site.email}
             </a>
@@ -33,11 +33,11 @@ export default function Contact() {
                 GitHub
               </a>
             </li>
-            <li>
+            {/* <li>
               <a href={site.cv} download>
                 Download CV (PDF)
               </a>
-            </li>
+            </li> */}
           </ul>
         </div>
       </section>

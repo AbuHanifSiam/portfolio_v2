@@ -49,9 +49,9 @@ export default async function CaseStudyPage({ params }) {
           <span className={`mono ${styles.position}`}>
             Case study {index + 1} of {projects.length} · {project.name}
           </span>
-          <a href={site.calendly} target="_blank" rel="noopener noreferrer" className="btn btnPrimary btnSmall">
+          {/* <a href={site.calendly} target="_blank" rel="noopener noreferrer" className="btn btnPrimary btnSmall">
             Book 30 minutes
-          </a>
+          </a> */}
         </nav>
       </header>
 
@@ -209,9 +209,9 @@ export default async function CaseStudyPage({ params }) {
             <span className={`mono ${styles.ctaLabel}`}>Have a project like this one?</span>
             <h3 className={styles.ctaTitle}>Thirty minutes, free. You leave with a written next step.</h3>
             <div className={styles.ctaRow}>
-              <a href={site.calendly} target="_blank" rel="noopener noreferrer" className={`btn ${styles.ctaPrimary}`}>
+              {/* <a href={site.calendly} target="_blank" rel="noopener noreferrer" className={`btn ${styles.ctaPrimary}`}>
                 Book a call
-              </a>
+              </a> */}
               <a href={`mailto:${site.email}`} className={`btn ${styles.ctaGhost}`}>
                 Email me
               </a>

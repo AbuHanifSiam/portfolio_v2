@@ -23,9 +23,9 @@ export default function Hero() {
           <a href="#work" className="btn btnPrimary">
             See the case studies
           </a>
-          <a href={site.cv} download className="btn btnGhost">
+          {/* <a href={site.cv} download className="btn btnGhost">
             Download CV
-          </a>
+          </a> */}
         </div>
       </div>
 

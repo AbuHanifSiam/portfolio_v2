@@ -40,9 +40,9 @@ export default function Navbar() {
         </ul>
 
         <div className={styles.actions}>
-          <a href={site.calendly} target="_blank" rel="noopener noreferrer" className="btn btnPrimary btnSmall">
+          {/* <a href={site.calendly} target="_blank" rel="noopener noreferrer" className="btn btnPrimary btnSmall">
             Book 30 minutes
-          </a>
+          </a> */}
           <button
             type="button"
             className={`${styles.burger} ${open ? styles.burgerOpen : ''}`}
@@ -66,7 +66,7 @@ export default function Navbar() {
               </a>
             </li>
           ))}
-          <li>
+          {/* <li>
             <a
               href={site.calendly}
               target="_blank"
@@ -77,7 +77,7 @@ export default function Navbar() {
             >
               Book 30 minutes
             </a>
-          </li>
+          </li> */}
         </ul>
       </div>
     </header>
