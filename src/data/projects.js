@@ -196,7 +196,7 @@ export const projects = [
     logo: '/images/projects/logo-jeter-ai.png',
     liveUrl: 'https://jeter.ai/',
     status: 'live',
-    tag: 'Full lifecycle',
+    tag: 'Zero to launch · Product Owner',
     role: 'Project Coordinator',
     roleNote: 'concept to launch',
     months: 6,

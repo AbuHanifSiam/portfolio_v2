@@ -70,6 +70,19 @@
   border-top: 1px solid var(--line);
   align-items: start;
   flex: 1;
+  position: relative;
+  transition:
+    transform 0.3s var(--ease),
+    background-color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+
+/* Small lift: the rail has overflow hidden, so a large move would clip at the card edge. */
+.row:hover {
+  transform: translateY(-4px);
+  background-color: var(--surface-tint);
+  box-shadow: 0 14px 28px -16px rgba(15, 118, 110, 0.45);
+  z-index: 1;
 }
 
 .row > .mono {

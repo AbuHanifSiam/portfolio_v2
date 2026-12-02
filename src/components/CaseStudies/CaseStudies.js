@@ -40,10 +40,10 @@ export default function CaseStudies() {
             </dl>
 
             <div className={styles.cardFoot}>
-              <span className="mono">
+              <span className={`mono ${styles.cardMeta}`}>
                 {project.role} · {project.months} months · team of {project.teamCount}
               </span>
-              <span className="textLink">Read case study →</span>
+              <span className={`textLink ${styles.cardLink}`}>Read case study →</span>
             </div>
           </Link>
         ))}

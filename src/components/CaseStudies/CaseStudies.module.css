@@ -29,8 +29,20 @@
   color: var(--text);
 }
 
-.card:hover {
+.card {
+  transition:
+    transform 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+
+/* Doubled class so this beats the global a.card:hover border rule. */
+.card.card:hover,
+.card.card:focus-visible {
   color: var(--text);
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 22px 44px -20px rgba(15, 118, 110, 0.4);
 }
 
 .cardTop {
@@ -101,16 +113,40 @@
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   margin-top: auto;
+}
+
+/* Keep the meta line and the link on one row. Tighter tracking makes room for long roles
+   such as "Project Coordinator"; the ellipsis is a fallback on very narrow cards. */
+.cardMeta {
+  min-width: 0;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardLink {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 @media (max-width: 900px) {
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .headNote {
     display: none;
+  }
+  /* On narrow screens the footer may wrap, so the meta line can use normal wrapping too. */
+  .cardFoot {
+    flex-wrap: wrap;
+  }
+  .cardMeta {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
   }
 }
 
