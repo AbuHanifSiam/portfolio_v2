@@ -19,8 +19,8 @@ export default function About() {
             </p>
             <p className={styles.para}>
               Today I write the PRDs and user stories at 6sense HQ, run sprints across engineering, design and
-              QA, and chase the risks and dependencies before they become delays. Before that, I rescued
-              EasyGig when it arrived with every feature half-finished.
+              QA, and chase the risks and dependencies before they become delays. One of those
+              projects is EasyGig, which reached me from another team with every feature half-finished.
             </p>
             <ul className={styles.tags} aria-label="Skills and tools">
               {skills.map((s) => (

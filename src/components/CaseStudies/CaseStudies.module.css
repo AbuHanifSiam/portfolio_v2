@@ -132,7 +132,33 @@
   white-space: nowrap;
 }
 
+/* Work in progress: not a link, so no hover lift and a dashed edge. */
+.current {
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  border-style: dashed;
+}
+
+.currentMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.currentStatus {
+  font-weight: 600;
+  color: var(--live);
+}
+
 @media (max-width: 900px) {
+  .current {
+    flex-direction: column;
+    align-items: flex-start;
+  }
   .grid {
     grid-template-columns: minmax(0, 1fr);
   }

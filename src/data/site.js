@@ -1,7 +1,7 @@
 export const site = {
   name: "Md. Abu Hanif Siam",
   shortName: "Siam",
-  role: "Software Project Manager",
+  role: "Associate Project Coordinator",
   location: "Dhaka, remote-friendly",
   email: "mdabuhanifsiam@gmail.com",
   calendly: "https://calendly.com/mdabuhanifsiam/30min",
@@ -68,7 +68,20 @@ export const timeline = [
     label: "Now",
     current: true,
     title: "Associate Project Coordinator",
-    detail: "6sense HQ · 2025 → present · PRDs, sprint tracking, QA validation, release readiness",
+    detail: "6sense HQ · Jan 2026 → present · Project manager on client projects · PRDs, sprint tracking, QA validation, release readiness",
+  },
+  {
+    label: "2025",
+    items: [
+      {
+        title: "Junior Project Coordinator",
+        detail: "6sense HQ · Oct → Dec 2025",
+      },
+      {
+        title: "Intern",
+        detail: "6sense HQ · Jun → Oct 2025",
+      },
+    ],
   },
   {
     label: "Before",
@@ -78,7 +91,7 @@ export const timeline = [
   {
     label: "Education",
     title: "BSc Computer Science · CGPA 3.80",
-    detail: "BRAC University · 2021 → 2025 · Thesis: Yggdrasil, dual-structured IDS/IPS",
+    detail: "BRAC University · Jun 2021 → May 2025 · Thesis: Yggdrasil, dual-structured IDS/IPS",
   },
   {
     label: "Leadership",
@@ -105,4 +118,5 @@ export const skills = [
   "ClickUp",
   "Confluence",
   "Figma",
+  "PostHog",
 ];

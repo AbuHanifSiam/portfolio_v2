@@ -22,9 +22,9 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const SITE_TITLE = "Md. Abu Hanif Siam | Software Project Manager";
+const SITE_TITLE = "Md. Abu Hanif Siam | Associate Project Coordinator, CSPO";
 const SITE_DESCRIPTION =
-  "Software Project Manager and Certified Scrum Product Owner. I take over stalled software projects and get them shipping again. Four products delivered, three live today.";
+  "Associate Project Coordinator and Certified Scrum Product Owner. I take over stalled software projects and get them shipping again. Four products delivered, three live today.";
 
 export const metadata = {
   metadataBase: new URL("https://abuhanifsiam.com"),
@@ -34,7 +34,7 @@ export const metadata = {
   },
   description: SITE_DESCRIPTION,
   keywords: [
-    "Software Project Manager",
+    "Associate Project Coordinator",
     "Certified Scrum Product Owner",
     "CSPO",
     "Agile",
