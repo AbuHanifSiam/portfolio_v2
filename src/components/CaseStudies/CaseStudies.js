@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { projects } from '@/data/projects';
+import { projects, currentProject } from '@/data/projects';
 import styles from './CaseStudies.module.css';
 
 export default function CaseStudies() {
@@ -41,13 +41,26 @@ export default function CaseStudies() {
 
             <div className={styles.cardFoot}>
               <span className={`mono ${styles.cardMeta}`}>
-                {project.role} · {project.months} months · team of {project.teamCount}
+                {project.role} · {project.period}
               </span>
               <span className={`textLink ${styles.cardLink}`}>Read case study →</span>
             </div>
           </Link>
         ))}
       </div>
+
+      <article className={`card ${styles.current}`}>
+        <div className={styles.cardBody}>
+          <h3 className={styles.cardTitle}>{currentProject.name}</h3>
+          <p className={styles.cardSummary}>{currentProject.summary}</p>
+        </div>
+        <div className={styles.currentMeta}>
+          <span className={styles.currentStatus}>In progress</span>
+          <span className="mono">
+            {currentProject.role} · {currentProject.period}
+          </span>
+        </div>
+      </article>
     </section>
   );
 }

@@ -4,15 +4,18 @@
  * Shape per project:
  *  id, name, logo, liveUrl, status ('live' | 'handed-over')
  *  tag            short engagement type shown as the card eyebrow
- *  role, months, teamCount, team (string), client, stack, tools
+ *  role, period, teamCount, team (string), client, stack, tools
  *  summary        two-sentence card copy
- *  highlights     three {value,label} metrics shown on the card and page header
+ *  highlights     three {value,label} metrics shown on the card
+ *  headerMetrics  four {value,label} metrics shown beside the headline
+ *  glance         optional {problem, action, result}: the 30-second version
  *  headline       one-sentence situation statement used as the detail page h1
  *  intro          detail page sub-headline
  *  handover       paragraphs: what was inherited
  *  steps          ordered {title, body}: what changed, in sequence
  *  shippedIntro   paragraph opening the results section
- *  outcomes       {value,label} metrics for the results grid
+ *  contribution   optional {title, intro, steps: {title, body, images?}}: work I did hands-on.
+ *                 When set, its images replace the screenshot gallery, so the page has one set of images.
  *  deliverables   checklist
  *  websiteImages / mobileImages  showcase screenshots with captions
  */
@@ -25,15 +28,15 @@ export const projects = [
     status: 'live',
     tag: 'Rescue',
     role: 'Project Manager',
-    roleNote: 'contract, rescue',
-    months: 12,
+    roleNote: 'client-facing, via 6sense HQ',
+    period: 'Dec 2025 → present',
     teamCount: 5,
     team: '2 engineers · 1 UX designer · 1 QA · me',
     client: 'US-based junk removal startup',
     stack: 'GraphQL microservices · React · React Native · CI/CD',
-    tools: 'Jira · Confluence · Figma · GitHub',
+    tools: 'Jira · Confluence · Figma · GitHub · PostHog',
     summary:
-      'Junk-hauling marketplace inherited mid-flight with live bugs driving customers away. Moved the team from loose Kanban to two-week Scrum and stabilised the product.',
+      'The client believed this junk-hauling marketplace was about 80% built. My audit found only the main booking flow worked. I paused the backlog and fixed what was live first.',
     highlights: [
       { value: '85%', label: 'critical bugs cleared in 3 sprints' },
       { value: '40→90%', label: 'sprint completion by sprint 4' },
@@ -41,48 +44,60 @@ export const projects = [
     ],
     headline: 'A junk-hauling marketplace that arrived half-built and bleeding customers.',
     intro:
-      'Twelve months as the contract project manager for a US client. Inherited mid-flight, stabilised in three sprints, then shipped the web storefront and two mobile apps on a two-week cadence.',
+      'I took over from another team, stabilised the product in three sprints, and we shipped the web storefront and two mobile apps.',
+    glance: {
+      problem: 'The client thought the product was 80% built. Only the booking flow worked, and customers were leaving.',
+      action: 'Fixed what was live first, moved the team to two-week sprints, then used PostHog to find where bookings were being lost.',
+      result: 'Sprint completion rose from 40% to 90%. The revised booking flow is live, and customers are coming back.',
+    },
     headerMetrics: [
       { value: '85%', label: 'of critical and high-severity bugs closed within the first 3 sprints' },
-      { value: '40 → 90%', label: 'sprint completion rate by sprint 4, after moving from Kanban to Scrum' },
-      { value: '60%', label: 'reduction in weekly customer churn after the stabilised release' },
-      { value: '3', label: 'apps shipped: web storefront, customer app, hauler app' },
+      { value: '40 → 90%', label: 'sprint completion rate by sprint 4' },
+      { value: '7–10', label: 'hauls booked per week once scheduling bugs were resolved' },
+      { value: '100%', label: 'of weekly hauler payroll automated, with zero payout errors' },
     ],
-    handoverTitle: 'Many features started, none finished, and live bugs driving bounce.',
+    handoverTitle: 'The client thought it was 80% done. Only booking worked.',
     handover: [
-      'EasyGig came to me from a previous team that had opened work on several features in parallel and completed none of them. Customers were hitting scheduling bugs on the live site, bounce rates were high, and the client was watching bookings fall each week.',
-      'The work ran on an unstructured Kanban board with no sprint, no definition of done, and no single view of what was actually in progress. The first priority was not new features. It was to stop losing customers, understand the codebase, and give the client a delivery rhythm they could trust.',
+      'EasyGig came to me from another team with many features started. Our audit showed most were frontend only: screens with nothing working behind them. The one exception was the main booking flow, and customers found that hard to use.',
+      'Scheduling bugs were live, bookings were falling each week, and no one had a single view of what was in progress. The first priority was to stop losing customers, not to build more.',
     ],
-    stepsTitle: 'A rescue protocol, in order.',
-    stepsIntro:
-      'These ran as a sequence, each one gating the next. Skipping ahead to feature work before the cadence held was the mistake the previous team had made.',
+    stepsTitle: 'How we got delivery back on track.',
+    stepsIntro: 'In this order, because each step depended on the one before.',
     steps: [
-      {
-        title: 'Technical audit and triage',
-        body: 'Inventoried every in-progress feature and ranked live bugs by customer impact. Engineering focus moved entirely to the scheduling and payment defects that were causing drop-off.',
-      },
-      {
-        title: 'Kanban to Scrum',
-        body: 'Rebuilt the Jira backlog from scratch, set two-week sprints with a written definition of done, and ran daily standups. The client got a sprint review every other Friday instead of ad-hoc updates.',
-      },
-      {
-        title: 'Design signed off before development',
-        body: 'Logic changes driven by live feedback had to be finalised in Figma before entering a sprint. This closed the scope creep that had kept features perpetually open.',
-      },
-      {
-        title: 'Edge cases mapped with engineering',
-        body: 'Sat with the engineers to map haul scheduling, pricing and payout flows end to end, so QA had explicit test cases before each release instead of discovering gaps in production.',
-      },
+      { title: 'Audit what was really built', body: 'Checked for working functionality, not finished screens, and ranked live bugs by customer impact.' },
+      { title: 'Fix what is live before building more', body: 'Held the feature backlog. Visible progress slowed, but customers got a product they could rely on.' },
+      { title: 'Move from Kanban to Scrum', body: 'Two-week sprints, a written definition of done, and a client review every other Friday.' },
+      { title: 'Sign off design before development', body: 'Changes were finalised in Figma before entering a sprint, which stopped features staying open forever.' },
+      { title: 'Map edge cases with engineering', body: 'Worked through scheduling, pricing and payouts together, so QA had test cases before each release.' },
     ],
     shippedTitle: 'A stable platform and a business that could count on it.',
-    shippedIntro:
-      'Once the cadence held, the platform started producing the numbers the client had been waiting for. Bookings returned to a steady seven to ten hauls a week with a sustainable per-haul revenue floor above $150, and the weekly hauler payroll went from manual processing to fully automated with zero payout errors.',
-    outcomes: [
-      { value: '7–10', label: 'hauls booked per week once scheduling bugs were resolved' },
-      { value: '$150+', label: 'minimum per-haul value after repackaging services and pricing' },
-      { value: '100%', label: 'of weekly hauler payroll automated, manual payouts eliminated' },
-      { value: '0', label: 'payout errors after automation went live' },
-    ],
+    shippedIntro: 'Bookings returned to a steady weekly rhythm, and each haul now brings in at least $150.',
+    contribution: {
+      title: 'I found why customers left at the last step, and designed the fix.',
+      intro: 'Beyond running delivery, I did this work myself, alongside the business, our UX designer and our two engineers.',
+      steps: [
+        {
+          title: 'I found where customers were leaving',
+          body: 'Booking conversion had dropped. PostHog showed people reaching the end of the booking flow and turning back. I took this to the business, and we agreed to reorder the flow.',
+        },
+        {
+          title: 'I designed a way to come back',
+          body: 'EasyGig had no way to pause a booking, so I designed “Save & finish later” for desktop, tablet and mobile, including what happens when a link expires or the price, items or service area change.',
+          images: [
+            { src: '/images/projects/case-easygig-design-save-later-modal.png', caption: 'Customers choose email or text, and get a link back to their booking.' },
+            { src: '/images/projects/case-easygig-design-save-later-price-change.png', caption: 'If the price changed while they were away, the page says so before they continue.' },
+          ],
+        },
+        {
+          title: 'I helped build it',
+          body: 'I contributed frontend updates to the production code with our engineers. I have also designed for the admin portal and the hauler app.',
+        },
+        {
+          title: 'Customers are finishing bookings again',
+          body: 'The revised flow and “Save & finish later” are both live, and customers are coming back. The business has since approved several more of my proposals, and those are live too.',
+        },
+      ],
+    },
     deliverables: [
       'Prioritised product backlog in Jira',
       'Sprint cadence: planning, standups, retros, reviews',
@@ -93,10 +108,9 @@ export const projects = [
     ],
     websiteImages: [
       { src: '/images/projects/case-easygig-desktop-landing.png', caption: 'Landing page and instant quote flow' },
-      { src: '/images/projects/case-easygig-desktop-services.png', caption: 'Service packages and pricing' },
+      { src: '/images/projects/case-easygig-desktop-services.png', caption: 'Choosing junk removal or donation pickup' },
       { src: '/images/projects/case-easygig-desktop-haul-details.png', caption: 'Haul details, the screen where the scheduling bugs used to live' },
       { src: '/images/projects/case-easygig-desktop-haul-items.png', caption: 'Itemised haul contents' },
-      { src: '/images/projects/case-easygig-desktop-scheduled.png', caption: 'Scheduled hauls overview' },
     ],
     mobileImages: [
       { src: '/images/projects/case-easygig-mobile-overdue-alert.png', caption: 'Overdue haul alert' },
@@ -113,17 +127,17 @@ export const projects = [
     logo: '/images/projects/logo-ops4.png',
     liveUrl: 'https://ops4.6sensehq.com/sign-in',
     status: 'live',
-    tag: 'Zero to launch · Product Owner',
+    tag: 'Zero to launch',
     role: 'Product Owner',
-    roleNote: 'initiation to launch',
-    months: 12,
+    roleNote: 'now guiding the interns who run it',
+    period: 'Jun 2025 → present',
     teamCount: 11,
     team: '2 frontend · 2 backend · 2 QA · 2 UX · 2 coordinators · me',
     client: '6sense (internal)',
     stack: 'React · NestJS · desktop activity tracker · Jira API',
     tools: 'Jira · Confluence · Figma',
     summary:
-      'Internal operations platform replacing four paid tools: time tracking, Jira metrics, HR leave and payroll in one executive dashboard. I owned it from SRS to launch.',
+      'Internal operations platform replacing four paid tools: time tracking, Jira metrics, HR leave and payroll in one executive dashboard. I joined as an intern, ran requirements, took it live, and now guide the interns who run it.',
     highlights: [
       { value: '40+', label: 'daily users in month one' },
       { value: '4 → 1', label: 'third-party tools consolidated' },
@@ -131,7 +145,7 @@ export const projects = [
     ],
     headline: 'Four paid tools, no single source of truth, and an executive team flying blind.',
     intro:
-      'Twelve months as product owner on an internal platform built from scratch: time tracking, Jira performance metrics, HR leave and payroll, brought into one dashboard for engineering, HR and leadership.',
+      'I joined this internal platform as an intern, ran the requirements sessions, took it live as product owner, and now guide the interns who run it: time tracking, Jira performance metrics, HR leave and payroll, brought into one dashboard for engineering, HR and leadership.',
     headerMetrics: [
       { value: '40+', label: 'active daily users across engineering, HR and executives in the first month' },
       { value: '4 → 1', label: 'fragmented third-party tools replaced by one proprietary platform' },
@@ -145,7 +159,7 @@ export const projects = [
     ],
     stepsTitle: 'From executive discovery to a unified build.',
     stepsIntro:
-      'I led the full lifecycle from discovery to deployment. Each stage produced a written artefact the next one depended on.',
+      'Each stage produced a written artefact the next one depended on.',
     steps: [
       {
         title: 'Executive discovery and SRS',
@@ -167,12 +181,6 @@ export const projects = [
     shippedTitle: 'One platform, adopted in the first month.',
     shippedIntro:
       'The platform launched on schedule and replaced the paid tools outright. Six core modules shipped within the planned timeline with no scope overrun.',
-    outcomes: [
-      { value: '6', label: 'core modules shipped within the planned timeline' },
-      { value: '0', label: 'scope overruns across the build' },
-      { value: '100%', label: 'of operational workflows consolidated into one platform' },
-      { value: '1', label: 'executive dashboard with real-time portfolio health and utilisation' },
-    ],
     deliverables: [
       'Software Requirements Specification (SRS)',
       'Unified executive dashboard (React + NestJS)',
@@ -182,11 +190,10 @@ export const projects = [
       'Role-based access control (RBAC)',
     ],
     websiteImages: [
-      { src: '/images/projects/case-ops4team-desktop-1.png', caption: 'Executive dashboard' },
-      { src: '/images/projects/case-ops4team-desktop-2.png', caption: 'Team utilisation view' },
-      { src: '/images/projects/case-ops4team-desktop-3.png', caption: 'Project status board' },
-      { src: '/images/projects/case-ops4team-desktop-4.png', caption: 'Time tracking reconciliation' },
-      { src: '/images/projects/case-ops4team-desktop-5.png', caption: 'HR leave management' },
+      { src: '/images/projects/case-ops4team-desktop-1.png', caption: 'Projects list with team size and status' },
+      { src: '/images/projects/case-ops4team-desktop-2.png', caption: 'Pull request size, benchmarked per project' },
+      { src: '/images/projects/case-ops4team-desktop-3.png', caption: 'Code quality overview for a repository' },
+      { src: '/images/projects/case-ops4team-desktop-4.png', caption: 'Code quality rules, with the missing ones listed' },
     ],
     mobileImages: [],
   },
@@ -196,10 +203,10 @@ export const projects = [
     logo: '/images/projects/logo-jeter-ai.png',
     liveUrl: 'https://jeter.ai/',
     status: 'live',
-    tag: 'Zero to launch · Product Owner',
-    role: 'Project Coordinator',
-    roleNote: 'concept to launch',
-    months: 6,
+    tag: 'Zero to launch',
+    role: 'Project Manager',
+    roleNote: 'client-facing, via 6sense HQ',
+    period: 'Jan → Jun 2026',
     teamCount: 5,
     team: '1 frontend · 1 backend · 1 QA · 1 UI/UX designer · me',
     client: 'US-based startup',
@@ -250,12 +257,6 @@ export const projects = [
     shippedTitle: 'Launched complete, on time, on budget.',
     shippedIntro:
       'The full matchmaking ecosystem shipped inside the six-month timeline: event creation, registration, compatibility testing and live AI-assisted video dating, on an architecture that handles concurrent sessions and real-time inference.',
-    outcomes: [
-      { value: 'Live', label: 'AI scoring engine producing compatibility percentages with trait breakdowns' },
-      { value: 'Live', label: 'in-session AI prompts suggesting context-aware questions during video dates' },
-      { value: 'On time', label: 'all planned features across 12 sprints with zero scope overruns' },
-      { value: 'Scalable', label: 'WebRTC plus microservices supporting concurrent sessions without degradation' },
-    ],
     deliverables: [
       'AI compatibility scoring engine',
       'Event organiser dashboard with scheduling and attendee management',
@@ -280,10 +281,10 @@ export const projects = [
     logo: '/images/projects/logo-6sense.png',
     liveUrl: 'https://www.6sensehq.com/',
     status: 'handed-over',
-    tag: 'Marketing site · Product Owner',
+    tag: 'Marketing site',
     role: 'Product Owner',
     roleNote: 'discovery to handover',
-    months: 4,
+    period: 'Jul → Nov 2025',
     teamCount: 7,
     team: '1 remote BA · 1 backend · 1 frontend · 1 QA · 1 UI/UX · 1 SEO · me',
     client: '6sense (internal)',
@@ -298,7 +299,7 @@ export const projects = [
     ],
     headline: 'A technical services firm with no website, losing bids to firms that had one.',
     intro:
-      'Four months as product owner for 6sense’s first digital presence: discovery with leadership, information architecture for lead conversion, a Next.js and headless CMS build, and a handover that left marketing fully independent.',
+      'Five months as product owner for 6sense’s first digital presence: discovery with leadership, information architecture for lead conversion, a Next.js and headless CMS build, and a handover that left marketing fully independent.',
     headerMetrics: [
       { value: '90+', label: 'Lighthouse scores for performance, accessibility and SEO on all core pages' },
       { value: '5+', label: 'target service keywords on page one of Google within 3 months' },
@@ -334,12 +335,6 @@ export const projects = [
     shippedTitle: 'A storefront the business could run on its own.',
     shippedIntro:
       'The site launched on schedule and started driving business development within weeks. Because every page is CMS-managed, marketing publishes without a developer in the loop.',
-    outcomes: [
-      { value: '1st', label: 'digital storefront for 6sense in the US and European markets' },
-      { value: 'Inbound', label: 'qualified inquiries within six weeks, attributed to organic search' },
-      { value: '0', label: 'developer involvement needed for marketing to publish content' },
-      { value: '90+', label: 'Lighthouse across performance, accessibility and SEO' },
-    ],
     deliverables: [
       'Fully responsive corporate website (Next.js + CMS)',
       'SEO strategy and implementation, on-page and technical',
@@ -357,6 +352,15 @@ export const projects = [
     mobileImages: [],
   },
 ];
+
+/** Work under way that has no results to publish yet, so no case study page. */
+export const currentProject = {
+  name: 'Charge On Site',
+  role: 'Project Manager',
+  period: 'Nov 2026 → present',
+  summary:
+    'One of the longest-running products at 6sense HQ, about four years old. I joined in November 2026 to get it back on track, keeping security and feature work moving together.',
+};
 
 export function getProject(id) {
   return projects.find((p) => p.id === id) ?? null;

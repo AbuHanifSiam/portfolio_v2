@@ -32,82 +32,58 @@ export default async function CaseStudyPage({ params }) {
   const project = getProject(id);
   if (!project) notFound();
 
-  const index = projects.findIndex((p) => p.id === id);
   const next = getNextProject(id);
   const isLive = project.status === 'live';
+  const { glance, contribution } = project;
+
+  const sections = [
+    { href: '#handover', label: 'Handover' },
+    ...(contribution ? [{ href: '#contribution', label: 'My contribution' }] : []),
+    { href: '#delivery', label: 'Delivery' },
+    { href: '#results', label: 'Results' },
+    ...(contribution ? [] : [{ href: '#screens', label: 'Screens' }]),
+  ];
 
   return (
     <>
       <header className={styles.header}>
-        <nav className={`wrap ${styles.nav}`} aria-label="Case study">
+        <div className={`wrap ${styles.nav}`}>
           <Link href="/#work" className={styles.back}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M19 12H5M5 12l7 7M5 12l7-7" />
             </svg>
             All case studies
           </Link>
-          <span className={`mono ${styles.position}`}>
-            Case study {index + 1} of {projects.length} · {project.name}
-          </span>
-          {/* <a href={site.calendly} target="_blank" rel="noopener noreferrer" className="btn btnPrimary btnSmall">
-            Book 30 minutes
-          </a> */}
-        </nav>
+          <nav className={styles.sections} aria-label="On this page">
+            {sections.map((s) => (
+              <a key={s.href} href={s.href}>
+                {s.label}
+              </a>
+            ))}
+          </nav>
+        </div>
       </header>
 
       <main>
-        {/* Header */}
         <section className={`wrap ${styles.hero}`}>
-          <div className={styles.heroTop}>
-            <span className={`mono ${styles.kicker}`}>
-              {project.tag.split(' · ')[0]} · {project.role} · {project.months} months
-            </span>
+          <div className={styles.heroCopy}>
+            <Image src={project.logo} alt={project.name} width={180} height={40} className={styles.logo} />
+            <h1 className={styles.title}>{project.headline}</h1>
+            <p className={styles.intro}>{project.intro}</p>
+            <p className={styles.meta}>
+              <strong>{project.role}</strong>
+              <span>{project.period}</span>
+              <span>Team of {project.teamCount}</span>
+            </p>
             {project.liveUrl && (
               <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={styles.liveLink}>
                 <span className={isLive ? 'liveDot' : styles.handedDot} aria-hidden="true" />
                 {isLive ? 'Live at' : 'Handed over ·'} {toDisplayDomain(project.liveUrl)}
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M14 4h6v6M20 4L10 14M19 14.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3.5" />
-                </svg>
+                <span className="srOnly">(opens in a new tab)</span>
               </a>
             )}
           </div>
-
-          <div className={styles.heroGrid}>
-            <div className={styles.heroCopy}>
-              <Image src={project.logo} alt={project.name} width={180} height={40} className={styles.logo} />
-              <h1 className={styles.title}>{project.headline}</h1>
-              <p className={styles.intro}>{project.intro}</p>
-            </div>
-
-            <dl className={`card ${styles.facts}`}>
-              <div className={styles.fact}>
-                <dt className="mono">Role</dt>
-                <dd>
-                  {project.role}
-                  {project.roleNote ? ` (${project.roleNote})` : ''}
-                </dd>
-              </div>
-              <div className={styles.fact}>
-                <dt className="mono">Client</dt>
-                <dd>{project.client}</dd>
-              </div>
-              <div className={styles.fact}>
-                <dt className="mono">Team</dt>
-                <dd>{project.team}</dd>
-              </div>
-              <div className={styles.fact}>
-                <dt className="mono">Stack I managed</dt>
-                <dd>{project.stack}</dd>
-              </div>
-              <div className={styles.fact}>
-                <dt className="mono">Tools</dt>
-                <dd>{project.tools}</dd>
-              </div>
-            </dl>
-          </div>
-
-          <ul className={styles.metricRow} aria-label="Headline results">
+          <ul className={styles.metricGrid} aria-label="Key results">
             {project.headerMetrics.map((m) => (
               <li key={m.label} className={styles.metric}>
                 <b>{m.value}</b>
@@ -117,103 +93,166 @@ export default async function CaseStudyPage({ params }) {
           </ul>
         </section>
 
-        {/* Narrative + sidebar */}
-        <section className={`wrap ${styles.body}`}>
-          <div className={styles.narrative}>
-            <article className={styles.block}>
-              <span className={`mono ${styles.blockLabel}`}>The handover</span>
-              <h2 className={styles.blockTitle}>{project.handoverTitle}</h2>
-              {project.handover.map((p) => (
-                <p key={p} className={styles.para}>
-                  {p}
-                </p>
-              ))}
-            </article>
+        {glance && (
+          <section className={`wrap ${styles.glanceWrap}`} aria-label="At a glance">
+            <dl className={styles.glance}>
+              <div>
+                <dt>The problem</dt>
+                <dd>{glance.problem}</dd>
+              </div>
+              <div>
+                <dt>What I did</dt>
+                <dd>{glance.action}</dd>
+              </div>
+              <div>
+                <dt>The result</dt>
+                <dd>{glance.result}</dd>
+              </div>
+            </dl>
+          </section>
+        )}
 
-            <article className={styles.block}>
-              <span className={`mono ${styles.blockLabel}`}>What I changed</span>
-              <h2 className={styles.blockTitle}>{project.stepsTitle}</h2>
-              <p className={styles.para}>{project.stepsIntro}</p>
-              <ol className={styles.steps}>
-                {project.steps.map((step, i) => (
-                  <li key={step.title} className={styles.step}>
-                    <span className={`mono ${styles.stepIndex}`}>{i + 1}</span>
-                    <div className={styles.stepBody}>
-                      <strong className={styles.stepTitle}>{step.title}</strong>
+        <section id="handover" className={`wrap ${styles.split}`}>
+          <h2 className={styles.blockTitle}>{project.handoverTitle}</h2>
+          <div className={styles.content}>
+            {project.handover.map((p) => (
+              <p key={p} className={styles.para}>
+                {p}
+              </p>
+            ))}
+            <details className={styles.details}>
+              <summary>Team, tools and deliverables</summary>
+              <dl className={styles.facts}>
+                <div>
+                  <dt>Role</dt>
+                  <dd>
+                    {project.role}
+                    {project.roleNote ? ` (${project.roleNote})` : ''}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Client</dt>
+                  <dd>{project.client}</dd>
+                </div>
+                <div>
+                  <dt>Team</dt>
+                  <dd>{project.team}</dd>
+                </div>
+                <div>
+                  <dt>Stack</dt>
+                  <dd>{project.stack}</dd>
+                </div>
+                <div>
+                  <dt>Tools</dt>
+                  <dd>{project.tools}</dd>
+                </div>
+                <div>
+                  <dt>Deliverables</dt>
+                  <dd>
+                    <ul>
+                      {project.deliverables.map((d) => (
+                        <li key={d}>{d}</li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              </dl>
+            </details>
+          </div>
+        </section>
+
+        {contribution && (
+          <section id="contribution" className={styles.story} aria-labelledby="contribution-title">
+            <div className={`wrap ${styles.storyInner}`}>
+              <div className={styles.storyHead}>
+                <p className={styles.mine}>My contribution</p>
+                <h2 id="contribution-title" className={styles.storyTitle}>
+                  {contribution.title}
+                </h2>
+                <p className={styles.para}>{contribution.intro}</p>
+              </div>
+              <ol className={styles.timeline}>
+                {contribution.steps.map((step, i) => (
+                  <li key={step.title}>
+                    <span className={styles.marker} aria-hidden="true">
+                      {i + 1}
+                    </span>
+                    <div className={styles.timelineText}>
+                      <h3 className={styles.timelineTitle}>{step.title}</h3>
                       <p className={styles.stepText}>{step.body}</p>
                     </div>
+                    {step.images && (
+                      <div className={styles.storyShots}>
+                        {step.images.map((img) => (
+                          <figure key={img.src} className={styles.browser}>
+                            <a href={img.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full size: ${img.caption}`}>
+                              <Image
+                                src={img.src}
+                                alt={`My design: ${img.caption}`}
+                                width={1440}
+                                height={900}
+                                sizes="(max-width: 900px) 88vw, 520px"
+                                className={styles.shot}
+                              />
+                            </a>
+                            <figcaption className={styles.caption}>
+                              <strong>My design, live.</strong> {img.caption}
+                            </figcaption>
+                          </figure>
+                        ))}
+                      </div>
+                    )}
                   </li>
                 ))}
               </ol>
-            </article>
-
-            <article className={styles.block}>
-              <span className={`mono ${styles.blockLabel}`}>What shipped</span>
-              <h2 className={styles.blockTitle}>{project.shippedTitle}</h2>
-              <p className={styles.para}>{project.shippedIntro}</p>
-              <ul className={styles.outcomes}>
-                {project.outcomes.map((m) => (
-                  <li key={m.label} className={styles.metric}>
-                    <b>{m.value}</b>
-                    <span>{m.label}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          </div>
-
-          <aside className={styles.sidebar}>
-            <div className={`card ${styles.sideCard}`}>
-              <span className={`mono ${styles.sideLabel}`}>Deliverables</span>
-              <ul className={styles.deliverables}>
-                {project.deliverables.map((d) => (
-                  <li key={d}>
-                    <span className={styles.check} aria-hidden="true">
-                      ✓
-                    </span>
-                    {d}
-                  </li>
-                ))}
-              </ul>
             </div>
+          </section>
+        )}
 
-            <a href={site.cspo.url} target="_blank" rel="noopener noreferrer" className={styles.cspo}>
-              <Image src={site.cspo.badge} alt="" aria-hidden="true" width={36} height={36} />
-              <span className={styles.cspoText}>
-                <strong>Managed by a Certified Scrum Product Owner</strong>
-                <span>{site.cspo.issuer} · verify →</span>
-              </span>
-            </a>
-          </aside>
+        <section id="delivery" className={`wrap ${styles.split}`}>
+          <div className={styles.splitHead}>
+            <h2 className={styles.blockTitle}>{project.stepsTitle}</h2>
+            <p className={styles.para}>{project.stepsIntro}</p>
+          </div>
+          <ol className={styles.steps}>
+            {project.steps.map((step, i) => (
+              <li key={step.title} className={styles.step}>
+                <span className={styles.stepIndex} aria-hidden="true">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className={styles.stepTitle}>{step.title}</h3>
+                  <p className={styles.stepText}>{step.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </section>
 
-        <Showcase project={project} />
+        <section id="results" className={`wrap ${styles.split} ${styles.results}`}>
+          <h2 className={styles.blockTitle}>{project.shippedTitle}</h2>
+          <p className={styles.para}>{project.shippedIntro}</p>
+        </section>
 
-        {/* Next + contact */}
+        {!contribution && <Showcase project={project} />}
+
         <section className={`wrap ${styles.close}`}>
           {next && (
             <Link href={`/case-studies/${next.id}`} className={`card ${styles.nextCard}`}>
-              <span className="mono">Next case study</span>
-              <span className={styles.nextBody}>
-                <Image src={next.logo} alt="" aria-hidden="true" width={120} height={28} className={styles.nextLogo} />
-                <h3 className={styles.nextTitle}>
-                  {next.name}: {next.headline.replace(/\.$/, '').charAt(0).toLowerCase() + next.headline.replace(/\.$/, '').slice(1)}
-                </h3>
-              </span>
-              <span className="textLink">
-                {next.role} · {next.months} months →
-              </span>
+              <span className={styles.nextLabel}>Next case study</span>
+              <h2 className={styles.nextTitle}>{next.name}</h2>
+              <p className={styles.nextText}>{next.headline}</p>
             </Link>
           )}
           <div className={styles.ctaCard}>
-            <span className={`mono ${styles.ctaLabel}`}>Have a project like this one?</span>
-            <h3 className={styles.ctaTitle}>Thirty minutes, free. You leave with a written next step.</h3>
+            <h2 className={styles.ctaTitle}>Hiring a project or product manager?</h2>
+            <p className={styles.ctaText}>I&apos;m open to PM roles, remote or in Dhaka.</p>
             <div className={styles.ctaRow}>
-              {/* <a href={site.calendly} target="_blank" rel="noopener noreferrer" className={`btn ${styles.ctaPrimary}`}>
-                Book a call
-              </a> */}
-              <a href={`mailto:${site.email}`} className={`btn ${styles.ctaGhost}`}>
+              <a href={`mailto:${site.email}`} className={`btn ${styles.ctaPrimary}`}>
                 Email me
+              </a>
+              <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={`btn ${styles.ctaGhost}`}>
+                View LinkedIn
               </a>
             </div>
           </div>

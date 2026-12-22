@@ -6,7 +6,8 @@ import { toDisplayDomain } from '@/data/projects';
 import styles from './page.module.css';
 
 export default function Showcase({ project }) {
-  const hasWeb = project.websiteImages?.length > 0;
+  const webImages = project.websiteImages ?? [];
+  const hasWeb = webImages.length > 0;
   const hasMobile = project.mobileImages?.length > 0;
   const [tab, setTab] = useState(hasWeb ? 'web' : 'mobile');
 
@@ -15,28 +16,23 @@ export default function Showcase({ project }) {
   const domain = toDisplayDomain(project.liveUrl) || project.name.toLowerCase();
 
   return (
-    <section className={styles.showcase} aria-labelledby="showcase-title">
+    <section id="screens" className={styles.showcase} aria-labelledby="showcase-title">
       <div className={`wrap ${styles.showcaseInner}`}>
         <div className="sectionHead">
-          <div className="eyebrowStack">
-            <span className="mono">What it looks like</span>
-            <h2 id="showcase-title">The product, as shipped.</h2>
-          </div>
+          <h2 id="showcase-title">What it looks like</h2>
           {hasWeb && hasMobile && (
-            <div className={styles.tabs} role="tablist" aria-label="Platform">
+            <div className={styles.tabs} role="group" aria-label="Platform">
               <button
                 type="button"
-                role="tab"
-                aria-selected={tab === 'web'}
+                aria-pressed={tab === 'web'}
                 className={tab === 'web' ? styles.tabOn : styles.tab}
                 onClick={() => setTab('web')}
               >
-                Web storefront
+                Web
               </button>
               <button
                 type="button"
-                role="tab"
-                aria-selected={tab === 'mobile'}
+                aria-pressed={tab === 'mobile'}
                 className={tab === 'mobile' ? styles.tabOn : styles.tab}
                 onClick={() => setTab('mobile')}
               >
@@ -47,8 +43,8 @@ export default function Showcase({ project }) {
         </div>
 
         {tab === 'web' && hasWeb && (
-          <div className={styles.browserGrid}>
-            {project.websiteImages.map((img, i) => (
+          <div className={`${styles.browserGrid} ${webImages.length % 2 === 1 ? styles.three : ''}`}>
+            {webImages.map((img) => (
               <figure key={img.src} className={styles.browser}>
                 <div className={styles.browserBar} aria-hidden="true">
                   <span className={styles.browserDot} />
@@ -59,11 +55,10 @@ export default function Showcase({ project }) {
                 <Image
                   src={img.src}
                   alt={`${project.name}: ${img.caption}`}
-                  width={1440}
-                  height={900}
-                  sizes="(max-width: 900px) 90vw, 560px"
-                  priority={i === 0}
-                  className={styles.shot}
+                  width={1024}
+                  height={576}
+                  sizes="(max-width: 900px) 92vw, 560px"
+                  className={styles.cover}
                 />
                 <figcaption className={styles.caption}>{img.caption}</figcaption>
               </figure>
