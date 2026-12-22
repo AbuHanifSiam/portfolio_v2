@@ -347,9 +347,20 @@
   line-height: 1.6;
 }
 
-/* Results follow on from the steps, so skip the doubled top space. */
+/* Results: the page's one high-contrast moment, a dark band. */
 .results {
-  padding-top: 0;
+  background: var(--text);
+  color: #f1f5f2;
+}
+
+.results .blockTitle {
+  color: #fff;
+  font-weight: 800;
+}
+
+.results .para {
+  color: #cfdbd2;
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
 }
 
 .metricGrid {
@@ -588,6 +599,118 @@
   gap: 1rem;
   flex-wrap: wrap;
   border-top: 1px solid var(--line);
+}
+
+/* ===== Motion =====
+   Short, ease-out, transform and opacity only. Nothing hides unless
+   motion is allowed and the script is running (html[data-motion]). */
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(var(--read, 0));
+}
+
+.sections a {
+  position: relative;
+  transition: color 0.2s var(--ease);
+}
+
+.sections a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sections a[aria-current] {
+  color: var(--text);
+}
+
+.sections a[aria-current]::after {
+  transform: scaleX(1);
+}
+
+.nextCard {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nextCard:hover {
+  transform: translateY(-3px);
+}
+
+.browser a,
+.browser img {
+  display: block;
+}
+
+.browser .shot {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.browser a:hover .shot {
+  transform: scale(1.02);
+}
+
+.browser a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: copy enters line by line, then the numbers land. */
+  .heroCopy > *,
+  .rise > li {
+    animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .heroCopy > :nth-child(2) { animation-delay: 60ms; }
+  .heroCopy > :nth-child(3) { animation-delay: 120ms; }
+  .heroCopy > :nth-child(4) { animation-delay: 180ms; }
+  .heroCopy > :nth-child(5) { animation-delay: 220ms; }
+  .rise > li:nth-child(1) { animation-delay: 260ms; }
+  .rise > li:nth-child(2) { animation-delay: 310ms; }
+  .rise > li:nth-child(3) { animation-delay: 360ms; }
+  .rise > li:nth-child(4) { animation-delay: 410ms; }
+
+  /* Timeline: the connecting line draws down, the markers pop in. */
+  :global(html[data-motion]) .timeline li:not(:last-child)::before {
+    transform-origin: top;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+  }
+  :global(html[data-motion]) [data-reveal]:not([data-reveal='in']) .timeline li::before {
+    transform: scaleY(0);
+  }
+  :global(html[data-motion]) .marker {
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  :global(html[data-motion]) [data-reveal]:not([data-reveal='in']) .marker {
+    transform: scale(0.6);
+  }
+
+  .progress {
+    transition: transform 0.1s linear;
+  }
 }
 
 /* Responsive */

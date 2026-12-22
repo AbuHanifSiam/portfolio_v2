@@ -6,7 +6,7 @@ import styles from './CaseStudies.module.css';
 export default function CaseStudies() {
   return (
     <section id="work" className={`wrap ${styles.section}`} aria-labelledby="work-title">
-      <div className={`sectionHead ${styles.head}`}>
+      <div className={`sectionHead ${styles.head}`} data-reveal>
         <div className="eyebrowStack">
           <span className="mono">Case studies</span>
           <h2 id="work-title">What I was handed, what I changed, what shipped.</h2>
@@ -15,8 +15,14 @@ export default function CaseStudies() {
       </div>
 
       <div className={styles.grid}>
-        {projects.map((project) => (
-          <Link key={project.id} href={`/case-studies/${project.id}`} className={`card ${styles.card}`}>
+        {projects.map((project, i) => (
+          <Link
+            key={project.id}
+            href={`/case-studies/${project.id}`}
+            className={`card ${styles.card}`}
+            data-reveal
+            style={{ '--i': i }}
+          >
             <div className={styles.cardTop}>
               <Image src={project.logo} alt={project.name} width={140} height={32} className={styles.logo} />
               <span className={`mono ${styles.tag}`}>{project.tag}</span>
@@ -48,7 +54,7 @@ export default function CaseStudies() {
           </Link>
         ))}
 
-        <div className={styles.others}>
+        <div className={styles.others} data-reveal>
           {otherProjects.map((p) => (
             <article key={p.name} className={`card ${styles.current}`}>
               <p className={p.status === 'In progress' ? styles.statusLive : styles.status}>{p.status}</p>

@@ -5,7 +5,7 @@ export default function Contact() {
   return (
     <>
       <section id="contact" className={styles.section} aria-labelledby="contact-title">
-        <div className={`wrap ${styles.inner}`}>
+        <div className={`wrap ${styles.inner}`} data-reveal>
           <span className="mono">Contact</span>
           <h2 id="contact-title" className={styles.title}>
             Have a project that stopped moving? Let&apos;s talk for 30 minutes.

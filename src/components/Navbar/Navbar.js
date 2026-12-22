@@ -29,7 +29,7 @@ export default function Navbar() {
           Siam<span className={styles.logoDot}>.</span>
         </Link>
 
-        <ul className={styles.links}>
+        <ul className={styles.links} data-spy>
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
               <a href={link.href} className={styles.link}>
@@ -56,6 +56,7 @@ export default function Navbar() {
           </button>
         </div>
       </nav>
+      <span className={styles.progress} aria-hidden="true" />
 
       <div id="mobile-menu" className={`${styles.mobile} ${open ? styles.mobileOpen : ''}`} aria-hidden={!open}>
         <ul className={styles.mobileList}>

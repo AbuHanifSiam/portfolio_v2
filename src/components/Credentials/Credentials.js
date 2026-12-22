@@ -22,7 +22,7 @@ export default function Credentials() {
       </div>
 
       {/* CSPO lead card */}
-      <article className={`card ${styles.lead}`} aria-label={cspo.title}>
+      <article className={`card ${styles.lead}`} aria-label={cspo.title} data-reveal>
         <div className={styles.leadCopy}>
           <div className={styles.leadTitleRow}>
             <Image src={cspo.badge} alt="" aria-hidden="true" width={88} height={88} className={styles.badge} />
@@ -72,7 +72,7 @@ export default function Credentials() {
       </article>
 
       {/* Supporting certificates */}
-      <div className={`card ${styles.table}`}>
+      <div className={`card ${styles.table}`} data-reveal>
         <div className={`${styles.tableHead} ${styles.tableRow}`} aria-hidden="true">
           <span className="mono">Issuer</span>
           <span className="mono">Certificate</span>

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { projects, getProject, getNextProject, toDisplayDomain } from '@/data/projects';
 import { site } from '@/data/site';
 import Showcase from './Showcase';
+import Motion from '@/components/Motion/Motion';
 import styles from './page.module.css';
 
 export const dynamicParams = false;
@@ -47,6 +48,7 @@ export default async function CaseStudyPage({ params }) {
 
   return (
     <>
+      <Motion />
       <header className={styles.header}>
         <div className={`wrap ${styles.nav}`}>
           <Link href="/#work" className={styles.back}>
@@ -55,7 +57,7 @@ export default async function CaseStudyPage({ params }) {
             </svg>
             All case studies
           </Link>
-          <nav className={styles.sections} aria-label="On this page">
+          <nav className={styles.sections} aria-label="On this page" data-spy>
             {sections.map((s) => (
               <a key={s.href} href={s.href}>
                 {s.label}
@@ -63,6 +65,7 @@ export default async function CaseStudyPage({ params }) {
             ))}
           </nav>
         </div>
+        <span className={styles.progress} aria-hidden="true" />
       </header>
 
       <main>
@@ -84,7 +87,7 @@ export default async function CaseStudyPage({ params }) {
               </a>
             )}
           </div>
-          <ul className={styles.metricGrid} aria-label="Key results">
+          <ul className={`${styles.metricGrid} ${styles.rise}`} aria-label="Key results">
             {project.headerMetrics.map((m) => (
               <li key={m.label} className={styles.metric}>
                 <b>{m.value}</b>
@@ -95,7 +98,7 @@ export default async function CaseStudyPage({ params }) {
         </section>
 
         {glance && (
-          <section className={`wrap ${styles.glanceWrap}`} aria-label="At a glance">
+          <section className={`wrap ${styles.glanceWrap}`} aria-label="At a glance" data-reveal>
             <dl className={styles.glance}>
               <div>
                 <dt>The problem</dt>
@@ -113,7 +116,7 @@ export default async function CaseStudyPage({ params }) {
           </section>
         )}
 
-        <section id="handover" className={`wrap ${styles.split}`}>
+        <section id="handover" className={`wrap ${styles.split}`} data-reveal>
           <h2 className={styles.blockTitle}>{project.handoverTitle}</h2>
           <div className={styles.content}>
             {project.handover.map((p) => (
@@ -164,7 +167,7 @@ export default async function CaseStudyPage({ params }) {
 
         {contribution && (
           <section id="contribution" className={styles.story} aria-labelledby="contribution-title">
-            <div className={`wrap ${styles.storyInner}`}>
+            <div className={`wrap ${styles.storyInner}`} data-reveal>
               <div className={styles.storyHead}>
                 <p className={styles.mine}>Highlight</p>
                 <h2 id="contribution-title" className={styles.storyTitle}>
@@ -210,7 +213,7 @@ export default async function CaseStudyPage({ params }) {
           </section>
         )}
 
-        <section id="delivery" className={`wrap ${styles.split}`}>
+        <section id="delivery" className={`wrap ${styles.split}`} data-reveal>
           <div className={styles.splitHead}>
             <h2 className={styles.blockTitle}>{project.stepsTitle}</h2>
             <p className={styles.para}>{project.stepsIntro}</p>
@@ -230,14 +233,16 @@ export default async function CaseStudyPage({ params }) {
           </ol>
         </section>
 
-        <section id="results" className={`wrap ${styles.split} ${styles.results}`}>
-          <h2 className={styles.blockTitle}>{project.shippedTitle}</h2>
-          <p className={styles.para}>{project.shippedIntro}</p>
+        <section id="results" className={styles.results}>
+          <div className={`wrap ${styles.split}`} data-reveal>
+            <h2 className={styles.blockTitle}>{project.shippedTitle}</h2>
+            <p className={styles.para}>{project.shippedIntro}</p>
+          </div>
         </section>
 
         {!hasOwnImages && <Showcase project={project} />}
 
-        <section className={`wrap ${styles.close}`}>
+        <section className={`wrap ${styles.close}`} data-reveal>
           {next && (
             <Link href={`/case-studies/${next.id}`} className={`card ${styles.nextCard}`}>
               <span className={styles.nextLabel}>Next case study</span>
