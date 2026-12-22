@@ -16,7 +16,7 @@ export default function Hero() {
           <span className={styles.accent}>shipping again.</span>
         </h1>
         <p className={styles.lead}>
-          Four products delivered as project manager or product owner. Three are live today. I run the
+          Four products delivered as project manager. Three are live today. I run the
           backlog, the sprint, and the hard conversations in between.
         </p>
         <div className={styles.ctas}>

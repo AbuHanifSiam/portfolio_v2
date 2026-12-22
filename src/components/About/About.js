@@ -10,7 +10,7 @@ export default function About() {
         <div className={styles.grid}>
           <div className={styles.copy}>
             <h2 id="about-title" className={styles.title}>
-              A developer&apos;s background, a product owner&apos;s job.
+              A developer&apos;s background, a project manager&apos;s job.
             </h2>
             <p className={styles.para}>
               I studied computer science at BRAC University and spent my final year building an intrusion

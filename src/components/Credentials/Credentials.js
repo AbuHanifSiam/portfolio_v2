@@ -36,9 +36,8 @@ export default function Credentials() {
           </div>
 
           <p className={styles.leadPara}>
-            The product owner is the single person accountable for what the team builds next and why. On
-            Ops4Team and the 6sense website that meant owning the backlog, writing the acceptance criteria,
-            and saying no to scope that did not earn its place in the sprint.
+            The certification covers owning the backlog, writing acceptance criteria, and deciding what
+            earns a place in the sprint. I use those skills as a project manager on every project.
           </p>
 
           <ul className={styles.responsibilities}>
@@ -55,7 +54,7 @@ export default function Credentials() {
               Verify with Scrum Alliance
             </a>
             <a href="#work" className="textLink">
-              See the two Product Owner projects →
+              See the case studies →
             </a>
           </div>
         </div>
