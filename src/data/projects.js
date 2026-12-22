@@ -3,6 +3,7 @@
  *
  * Shape per project:
  *  id, name, logo, liveUrl, status ('live' | 'handed-over')
+ *  domain         optional; shown in the screenshot frame when there is no live link
  *  tag            short engagement type shown as the card eyebrow
  *  role, period, teamCount, team (string), client, stack, tools
  *  summary        two-sentence card copy
@@ -128,7 +129,7 @@ export const projects = [
     liveUrl: 'https://ops4.6sensehq.com/sign-in',
     status: 'live',
     tag: 'Internal platform',
-    role: 'Product Owner',
+    role: 'Project Manager',
     roleNote: 'now guiding the interns who run it',
     period: 'Jun 2025 → present',
     teamCount: 11,
@@ -145,7 +146,7 @@ export const projects = [
     ],
     headline: 'Paid tools that charged per repository, and no way to see how anyone was performing.',
     intro:
-      'I joined 6sense as an intern and became product owner of its internal operations platform. I ran the requirements sessions, took it live, and now guide the interns who build it.',
+      'I joined 6sense as an intern and became project manager of its internal operations platform. I ran the requirements sessions, took it live, and now guide the interns who build it.',
     glance: {
       problem: 'Company data was split across paid tools. Code checks were charged per repository, and there was no way to track performance.',
       action: 'Proposed bringing code quality and performance tracking in-house, ran the requirements, and took the platform live.',
@@ -216,75 +217,81 @@ export const projects = [
     id: 'case-6sense',
     name: '6sense website',
     logo: '/images/projects/logo-6sense.png',
-    liveUrl: 'https://www.6sensehq.com/',
+    domain: '6sensehq.com',
     status: 'handed-over',
-    tag: 'Marketing site',
-    role: 'Product Owner',
+    tag: 'Company website',
+    role: 'Project Manager',
     roleNote: 'discovery to handover',
     period: 'Jul → Nov 2025',
     teamCount: 7,
     team: '1 remote BA · 1 backend · 1 frontend · 1 QA · 1 UI/UX · 1 SEO · me',
-    client: '6sense (internal)',
-    stack: 'Next.js · headless CMS · Google Analytics · Hotjar',
+    client: '6sense HQ (internal)',
+    stack: 'Next.js · headless CMS',
     tools: 'Jira · Confluence · Figma',
     summary:
-      'A services firm with no web presence. Ran discovery, information architecture and a Next.js plus headless CMS build, then handed the site to marketing with no developer dependency.',
+      'Moved 6sense’s website from WordPress to React in five months. I proposed a CMS so marketing could publish blog posts and news without waiting for developers.',
     highlights: [
-      { value: '90+', label: 'Lighthouse on core pages' },
-      { value: '5+', label: 'keywords on page one in 3 months' },
-      { value: '0', label: 'dev tickets needed to publish' },
+      { value: '0', label: 'developers needed to publish' },
+      { value: '5', label: 'months, discovery to handover' },
+      { value: '7', label: 'people on the team' },
     ],
-    headline: 'A technical services firm with no website, losing bids to firms that had one.',
+    headline: 'A company website that marketing could update without a developer.',
     intro:
-      'Five months as product owner for 6sense’s first digital presence: discovery with leadership, information architecture for lead conversion, a Next.js and headless CMS build, and a handover that left marketing fully independent.',
+      'I ran delivery of 6sense’s move from WordPress to its first React-based website, from discovery with leadership to handover. Along the way I proposed the CMS that let marketing publish on their own.',
+    glance: {
+      problem: 'Marketing needed a developer for every blog post or news update, and my team was busy on other projects.',
+      action: 'Ran the move from WordPress to React, and proposed a CMS so marketing could edit it themselves.',
+      result: 'Handed over in five months, with marketing publishing on their own. The site has since been redesigned for a new focus.',
+    },
     headerMetrics: [
-      { value: '90+', label: 'Lighthouse scores for performance, accessibility and SEO on all core pages' },
-      { value: '5+', label: 'target service keywords on page one of Google within 3 months' },
-      { value: '6 wks', label: 'to the first qualified inbound inquiries attributed to organic search' },
-      { value: '50%', label: 'less pitch preparation time for sales with a shareable case study portfolio' },
+      { value: '0', label: 'developers needed for marketing to publish blog posts and news' },
+      { value: '5 months', label: 'from discovery with leadership to handover' },
     ],
-    handoverTitle: 'No website, no portfolio, no inbound.',
+    handoverTitle: 'Every blog post waited for a developer.',
     handover: [
-      '6sense had no company website, no digital portfolio and no structured way to show expertise to prospective clients in the US and Europe. The sales team had no collateral for outbound, inbound leads did not exist, and competitive bids were going to firms with stronger visibility.',
-      'The goal was a site that worked as both a marketing engine and a credibility anchor for enterprise client acquisition, built from scratch and maintainable without developers.',
+      '6sense was moving its website from WordPress to its first React-based site. Without the WordPress editor, every blog post and news update needed a developer. Marketing asked often, and my team was busy on other projects.',
+      'The CTO has since redesigned the site for 6sense’s new focus on EV charging. The screenshots below show the site as we delivered it.',
     ],
-    stepsTitle: 'Discovery, architecture, build, launch.',
-    stepsIntro:
-      'I owned the end-to-end delivery. Messaging came first, because the information architecture and the SEO plan both depended on it.',
+    contribution: {
+      title: 'I proposed a CMS so marketing could publish on their own.',
+      intro: 'Alongside running delivery, this was a decision I pushed for.',
+      steps: [
+        {
+          title: 'I noticed the bottleneck',
+          body: 'Marketing kept asking my team to update blog posts and news, while we were working on other projects. Every small change waited for a developer.',
+        },
+        {
+          title: 'I proposed a CMS',
+          body: 'I proposed building the site on a headless CMS, so marketing could write and update blog posts and news themselves.',
+        },
+        {
+          title: 'Marketing published without us',
+          body: 'After handover, marketing updated the blog and news on their own, and my team could stay focused on its projects.',
+        },
+      ],
+    },
+    stepsTitle: 'From discovery to handover.',
+    stepsIntro: 'In this order, because each stage shaped the next.',
     steps: [
-      {
-        title: 'Stakeholder discovery and content strategy',
-        body: 'Ran workshops with leadership to define the brand narrative, US and European audience personas, and the service differentiators that shaped the messaging architecture.',
-      },
-      {
-        title: 'Information architecture and UX',
-        body: 'Worked with the UI/UX designer to map user journeys for lead conversion: service pages, case studies and calls to action structured for engagement.',
-      },
-      {
-        title: 'Agile build management',
-        body: 'Ran two-week sprints with a Next.js frontend and headless CMS backend, a prioritised backlog, and weekly stakeholder demos.',
-      },
-      {
-        title: 'SEO and launch optimisation',
-        body: 'Partnered with the SEO specialist on technical SEO, schema markup, Core Web Vitals, keyword-targeted content and analytics instrumentation before go-live.',
-      },
+      { title: 'Run discovery with leadership', body: 'Agreed what the site needed to say and who it was for.' },
+      { title: 'Plan the pages with design', body: 'Worked with the UI/UX designer on the pages and how visitors move through them.' },
+      { title: 'Run two-week sprints', body: 'Kept frontend, backend and QA work on one plan, with regular demos.' },
+      { title: 'Prepare for launch', body: 'Worked with our SEO specialist on search basics before go-live, then handed the site to marketing.' },
     ],
-    shippedTitle: 'A storefront the business could run on its own.',
-    shippedIntro:
-      'The site launched on schedule and started driving business development within weeks. Because every page is CMS-managed, marketing publishes without a developer in the loop.',
+    shippedTitle: 'A site marketing could run on its own.',
+    shippedIntro: 'We handed the site over in November 2025. Every page was managed in the CMS, so marketing could publish without a developer.',
     deliverables: [
-      'Fully responsive corporate website (Next.js + CMS)',
-      'SEO strategy and implementation, on-page and technical',
-      'Service portfolio pages with case study showcases',
-      'Lead capture forms with CRM integration',
-      'Blog and thought leadership content hub',
-      'Analytics dashboard (Google Analytics + Hotjar)',
+      'Responsive company website (Next.js and a headless CMS)',
+      'Service pages',
+      'Blog and news, editable by marketing',
+      'Contact form',
+      'Search basics (SEO) before launch',
     ],
     websiteImages: [
-      { src: '/images/projects/case-6sense-desktop-hero.png', caption: 'Homepage hero' },
+      { src: '/images/projects/case-6sense-desktop-hero.png', caption: 'Homepage, as delivered' },
       { src: '/images/projects/case-6sense-desktop-menu.png', caption: 'Service navigation' },
-      { src: '/images/projects/case-6sense-desktop-blog.png', caption: 'Blog and thought leadership hub' },
-      { src: '/images/projects/case-6sense-desktop-contact.png', caption: 'Lead capture' },
+      { src: '/images/projects/case-6sense-desktop-blog.png', caption: 'Blog, which marketing updates in the CMS' },
+      { src: '/images/projects/case-6sense-desktop-contact.png', caption: 'Contact page' },
     ],
     mobileImages: [],
   },

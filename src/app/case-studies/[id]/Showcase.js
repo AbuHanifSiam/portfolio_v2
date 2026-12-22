@@ -13,7 +13,7 @@ export default function Showcase({ project }) {
 
   if (!hasWeb && !hasMobile) return null;
 
-  const domain = toDisplayDomain(project.liveUrl) || project.name.toLowerCase();
+  const domain = project.domain ?? (toDisplayDomain(project.liveUrl) || project.name.toLowerCase());
 
   return (
     <section id="screens" className={styles.showcase} aria-labelledby="showcase-title">
