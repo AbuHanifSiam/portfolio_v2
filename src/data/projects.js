@@ -213,84 +213,6 @@ export const projects = [
     mobileImages: [],
   },
   {
-    id: 'case-jeter-ai',
-    name: 'Jeter AI',
-    logo: '/images/projects/logo-jeter-ai.png',
-    liveUrl: 'https://jeter.ai/',
-    status: 'live',
-    tag: 'Zero to launch',
-    role: 'Project Manager',
-    roleNote: 'client-facing, via 6sense HQ',
-    period: 'Jan → Jun 2026',
-    teamCount: 5,
-    team: '1 frontend · 1 backend · 1 QA · 1 UI/UX designer · me',
-    client: 'US-based startup',
-    stack: 'WebRTC video · microservices backend · AI compatibility engine',
-    tools: 'Jira · Figma · GitHub',
-    summary:
-      'Speed-dating events moved online: compatibility scoring, organiser dashboard and live video with AI conversation prompts. Coordinated a five-person team from concept to launch.',
-    highlights: [
-      { value: '12', label: 'sprints, no scope overrun' },
-      { value: '20–30', label: 'participants per live event' },
-      { value: '7', label: 'deliverables, all launched' },
-    ],
-    headline: 'In-person speed dating, rebuilt as an online product with an AI in the room.',
-    intro:
-      'Six months coordinating a lean five-person team from the founder’s concept to a launched platform: event management for organisers, compatibility testing for participants, and live video dates with AI-suggested conversation prompts.',
-    headerMetrics: [
-      { value: '12', label: 'two-week sprints completed with zero scope overruns' },
-      { value: '90%+', label: 'sprint completion velocity maintained throughout' },
-      { value: '20–30', label: 'participants per virtual event, matching the in-person format' },
-      { value: '7', label: 'planned deliverables, all shipped within the 6-month window' },
-    ],
-    handoverTitle: 'A popular format with a hard ceiling.',
-    handover: [
-      'In the US, speed dating events put 20 to 30 people through rapid five-minute conversations to find a match. They work, but they are limited by geography and room size, and participants get no data to go on beyond gut instinct in a five-minute window.',
-      'Jeter AI set out to bring the whole format online: compatibility analysis before the event, intelligent conversation assistance during it, and scalable event management for organisers across the country.',
-    ],
-    stepsTitle: 'Mapping a real-world ritual into a product.',
-    stepsIntro:
-      'I coordinated end-to-end delivery. The sequence mattered because the video module depended on the compatibility engine, which depended on getting the event flow right first.',
-    steps: [
-      {
-        title: 'Requirements discovery and event flow mapping',
-        body: 'Worked with the founder to map the physical event into user journeys for organisers (create, schedule, manage) and participants (register, test, join sessions).',
-      },
-      {
-        title: 'Compatibility engine coordination',
-        body: 'Facilitated the design of a structured assessment with a shareable link, where the engine cross-analyses two sets of answers into a score with shared traits and values.',
-      },
-      {
-        title: 'AI-assisted video chat integration',
-        body: 'Coordinated the WebRTC one-on-one module, where compatibility results drive real-time prompts: questions, topics and icebreakers tailored to the pairing.',
-      },
-      {
-        title: 'Sprint management and QA orchestration',
-        body: 'Ran two-week sprints with daily standups and coordinated test cycles across the engine, the video infrastructure and the event flows ahead of launch.',
-      },
-    ],
-    shippedTitle: 'Launched complete, on time, on budget.',
-    shippedIntro:
-      'The full matchmaking ecosystem shipped inside the six-month timeline: event creation, registration, compatibility testing and live AI-assisted video dating, on an architecture that handles concurrent sessions and real-time inference.',
-    deliverables: [
-      'AI compatibility scoring engine',
-      'Event organiser dashboard with scheduling and attendee management',
-      'Real-time one-on-one video chat module (WebRTC)',
-      'Compatibility test builder with shareable links',
-      'AI-driven conversation prompts during video chat',
-      'User registration and event discovery portal',
-      'Post-event match results and analytics dashboard',
-    ],
-    websiteImages: [
-      { src: '/images/projects/case-jeter-ai-desktop-home.png', caption: 'Home and event discovery' },
-      { src: '/images/projects/case-jeter-ai-desktop-match-profile.png', caption: 'Match profile' },
-      { src: '/images/projects/case-jeter-ai-desktop-match-result.png', caption: 'Compatibility result with trait breakdown' },
-      { src: '/images/projects/case-jeter-ai-desktop-speed-dating.png', caption: 'Live speed-dating session' },
-      { src: '/images/projects/case-jeter-ai-desktop-analytics.png', caption: 'Organiser analytics' },
-    ],
-    mobileImages: [],
-  },
-  {
     id: 'case-6sense',
     name: '6sense website',
     logo: '/images/projects/logo-6sense.png',
@@ -368,14 +290,25 @@ export const projects = [
   },
 ];
 
-/** Work under way that has no results to publish yet, so no case study page. */
-export const currentProject = {
-  name: 'Charge On Site',
-  role: 'Project Manager',
-  period: 'Nov 2026 → present',
-  summary:
-    'One of the longest-running products at 6sense HQ, about four years old. I joined in November 2026 to get it back on track, keeping security and feature work moving together.',
-};
+/** Smaller projects shown as cards, without a case study page. */
+export const otherProjects = [
+  {
+    name: 'Charge On Site',
+    role: 'Project Manager',
+    period: 'Nov 2026 → present',
+    status: 'In progress',
+    summary:
+      'One of the longest-running products at 6sense HQ, about four years old. I joined in November 2026 to get it back on track, keeping security and feature work moving together.',
+  },
+  {
+    name: 'AI speed-dating platform',
+    role: 'Project Manager',
+    period: 'Jan → Jun 2026',
+    status: 'Delivered',
+    summary:
+      'Ran delivery for a five-person team building live video dates with AI conversation prompts, refining each feature’s requirements and edge cases before development. We delivered the six-month plan in full. The client has since rebranded, with launch planned for December 2026.',
+  },
+];
 
 export function getProject(id) {
   return projects.find((p) => p.id === id) ?? null;

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { projects, currentProject } from '@/data/projects';
+import { projects, otherProjects } from '@/data/projects';
 import styles from './CaseStudies.module.css';
 
 export default function CaseStudies() {
@@ -47,20 +47,20 @@ export default function CaseStudies() {
             </div>
           </Link>
         ))}
-      </div>
 
-      <article className={`card ${styles.current}`}>
-        <div className={styles.cardBody}>
-          <h3 className={styles.cardTitle}>{currentProject.name}</h3>
-          <p className={styles.cardSummary}>{currentProject.summary}</p>
+        <div className={styles.others}>
+          {otherProjects.map((p) => (
+            <article key={p.name} className={`card ${styles.current}`}>
+              <p className={p.status === 'In progress' ? styles.statusLive : styles.status}>{p.status}</p>
+              <h3 className={styles.otherTitle}>{p.name}</h3>
+              <p className={styles.cardSummary}>{p.summary}</p>
+              <p className={styles.otherMeta}>
+                {p.role} · {p.period}
+              </p>
+            </article>
+          ))}
         </div>
-        <div className={styles.currentMeta}>
-          <span className={styles.currentStatus}>In progress</span>
-          <span className="mono">
-            {currentProject.role} · {currentProject.period}
-          </span>
-        </div>
-      </article>
+      </div>
     </section>
   );
 }
