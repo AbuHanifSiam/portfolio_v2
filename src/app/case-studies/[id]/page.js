@@ -35,13 +35,14 @@ export default async function CaseStudyPage({ params }) {
   const next = getNextProject(id);
   const isLive = project.status === 'live';
   const { glance, contribution } = project;
+  const hasOwnImages = contribution?.steps.some((step) => step.images);
 
   const sections = [
     { href: '#handover', label: 'Handover' },
-    ...(contribution ? [{ href: '#contribution', label: 'My contribution' }] : []),
+    ...(contribution ? [{ href: '#contribution', label: 'Highlight' }] : []),
     { href: '#delivery', label: 'Delivery' },
     { href: '#results', label: 'Results' },
-    ...(contribution ? [] : [{ href: '#screens', label: 'Screens' }]),
+    ...(hasOwnImages ? [] : [{ href: '#screens', label: 'Screens' }]),
   ];
 
   return (
@@ -165,7 +166,7 @@ export default async function CaseStudyPage({ params }) {
           <section id="contribution" className={styles.story} aria-labelledby="contribution-title">
             <div className={`wrap ${styles.storyInner}`}>
               <div className={styles.storyHead}>
-                <p className={styles.mine}>My contribution</p>
+                <p className={styles.mine}>Highlight</p>
                 <h2 id="contribution-title" className={styles.storyTitle}>
                   {contribution.title}
                 </h2>
@@ -234,7 +235,7 @@ export default async function CaseStudyPage({ params }) {
           <p className={styles.para}>{project.shippedIntro}</p>
         </section>
 
-        {!contribution && <Showcase project={project} />}
+        {!hasOwnImages && <Showcase project={project} />}
 
         <section className={`wrap ${styles.close}`}>
           {next && (

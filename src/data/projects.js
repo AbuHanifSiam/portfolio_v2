@@ -14,8 +14,8 @@
  *  handover       paragraphs: what was inherited
  *  steps          ordered {title, body}: what changed, in sequence
  *  shippedIntro   paragraph opening the results section
- *  contribution   optional {title, intro, steps: {title, body, images?}}: work I did hands-on.
- *                 When set, its images replace the screenshot gallery, so the page has one set of images.
+ *  contribution   optional {title, intro, steps: {title, body, images?}}: work that was mine.
+ *                 If any step has images, they replace the screenshot gallery, so the page has one set of images.
  *  deliverables   checklist
  *  websiteImages / mobileImages  showcase screenshots with captions
  */
@@ -74,7 +74,7 @@ export const projects = [
     shippedIntro: 'Bookings returned to a steady weekly rhythm, and each haul now brings in at least $150.',
     contribution: {
       title: 'I found why customers left at the last step, and designed the fix.',
-      intro: 'Beyond running delivery, I did this work myself, alongside the business, our UX designer and our two engineers.',
+      intro: 'Alongside running delivery, this is one problem I took on hands-on, working with the business, our UX designer and our two engineers.',
       steps: [
         {
           title: 'I found where customers were leaving',
@@ -127,69 +127,84 @@ export const projects = [
     logo: '/images/projects/logo-ops4.png',
     liveUrl: 'https://ops4.6sensehq.com/sign-in',
     status: 'live',
-    tag: 'Zero to launch',
+    tag: 'Internal platform',
     role: 'Product Owner',
     roleNote: 'now guiding the interns who run it',
     period: 'Jun 2025 → present',
     teamCount: 11,
     team: '2 frontend · 2 backend · 2 QA · 2 UX · 2 coordinators · me',
-    client: '6sense (internal)',
-    stack: 'React · NestJS · desktop activity tracker · Jira API',
+    client: '6sense HQ (internal)',
+    stack: 'React · NestJS · desktop time tracker · Jira API',
     tools: 'Jira · Confluence · Figma',
     summary:
-      'Internal operations platform replacing four paid tools: time tracking, Jira metrics, HR leave and payroll in one executive dashboard. I joined as an intern, ran requirements, took it live, and now guide the interns who run it.',
+      'One internal platform for attendance, leave, time logs, performance and code health. Two of its main features were my idea, and it replaced paid tools that charged per repository.',
     highlights: [
-      { value: '40+', label: 'daily users in month one' },
-      { value: '4 → 1', label: 'third-party tools consolidated' },
-      { value: '6', label: 'modules shipped on plan' },
+      { value: '40+', label: 'people using it every day' },
+      { value: '$100', label: 'a month saved on paid tools' },
+      { value: '3 hrs → 0', label: 'to build the weekly report' },
     ],
-    headline: 'Four paid tools, no single source of truth, and an executive team flying blind.',
+    headline: 'Paid tools that charged per repository, and no way to see how anyone was performing.',
     intro:
-      'I joined this internal platform as an intern, ran the requirements sessions, took it live as product owner, and now guide the interns who run it: time tracking, Jira performance metrics, HR leave and payroll, brought into one dashboard for engineering, HR and leadership.',
+      'I joined 6sense as an intern and became product owner of its internal operations platform. I ran the requirements sessions, took it live, and now guide the interns who build it.',
+    glance: {
+      problem: 'Company data was split across paid tools. Code checks were charged per repository, and there was no way to track performance.',
+      action: 'Proposed bringing code quality and performance tracking in-house, ran the requirements, and took the platform live.',
+      result: 'More than 40 people use it every day. Four paid tools, about $100 a month, are no longer needed, and the weekly report no longer takes an afternoon.',
+    },
     headerMetrics: [
-      { value: '40+', label: 'active daily users across engineering, HR and executives in the first month' },
-      { value: '4 → 1', label: 'fragmented third-party tools replaced by one proprietary platform' },
-      { value: '3×', label: 'faster weekly reporting, from ~3 hours of manual aggregation to instant' },
-      { value: '99%+', label: 'accuracy reconciling automated time tracking against payroll' },
+      { value: '40+', label: 'people across engineering, HR and leadership using it every day' },
+      { value: '$100', label: 'a month saved on four paid tools: two replaced, two we no longer need to buy' },
+      { value: '3 hrs → 0', label: 'to build the weekly status report, now generated automatically' },
+      { value: '5', label: 'live areas: attendance, leave, time logs, performance and code health' },
     ],
-    handoverTitle: 'Management had the data, spread across tools that did not talk to each other.',
+    handoverTitle: 'The data existed, but it was scattered and expensive.',
     handover: [
-      'Employee time tracking, project status and HR leave lived in separate subscriptions with separate logins. Producing a weekly status report meant someone spending an afternoon copying numbers between them.',
-      'The brief was to architect a proprietary internal platform from scratch that could handle everything from developer idle-time at the micro level to portfolio health at the executive level, securely and in one place.',
+      'Attendance, leave, time logs and code checks lived in separate tools with separate logins. Building the weekly status report meant someone spending about three hours copying numbers between them.',
+      'Codacy, our code-quality tool, had to be connected and paid for repository by repository. And there was no reliable way to see how each person was performing.',
     ],
-    stepsTitle: 'From executive discovery to a unified build.',
-    stepsIntro:
-      'Each stage produced a written artefact the next one depended on.',
+    contribution: {
+      title: 'I proposed the two features that made the platform worth building.',
+      intro: 'Alongside running delivery, I shaped what we built. These two features started as my proposals, and I researched competing tools to shape them.',
+      steps: [
+        {
+          title: 'I proposed in-house code quality',
+          body: 'Codacy charged for each repository we connected. I proposed building repository health into Ops4Team instead: pull requests, security and code quality for every repository, with no per-repository fee.',
+        },
+        {
+          title: 'I proposed performance tracking',
+          body: 'We had no way to see how anyone was performing. I proposed scoring each person on the work they complete, so everyone can see their own score and how it is trending.',
+        },
+        {
+          title: 'I studied competing tools',
+          body: 'I researched HR and performance-tracking products and used what I learned to shape our requirements.',
+        },
+        {
+          title: 'Both features are live',
+          body: 'People check their own performance, and every repository has a health view. We replaced Codacy and our HR tool, avoided buying two more, and save about $100 a month.',
+        },
+      ],
+    },
+    stepsTitle: 'From requirements to a live platform.',
+    stepsIntro: 'In this order, because each stage produced the document the next one needed.',
     steps: [
-      {
-        title: 'Executive discovery and SRS',
-        body: 'Ran requirements sessions with the CTO and HR leadership and translated them into a developer-ready Software Requirements Specification.',
-      },
-      {
-        title: 'Complex logic facilitation',
-        body: 'Facilitated architecture sessions with senior engineers to define how desktop tracker data would merge with Jira performance metrics.',
-      },
-      {
-        title: 'Agile build orchestration',
-        body: 'Configured the Jira workspace and ran strict two-week Scrum sprints to keep the React and NestJS teams aligned on one release train.',
-      },
-      {
-        title: 'Feature consolidation',
-        body: 'Coordinated the integration of project dashboards, time-tracking APIs and HR modules into a single UI with role-based access control.',
-      },
+      { title: 'Run the requirements sessions', body: 'Worked with the CTO and HR leadership, and wrote it up as a specification developers could build from.' },
+      { title: 'Plan how the data fits together', body: 'Worked with senior engineers on combining desktop time-tracker data with Jira work data.' },
+      { title: 'Run two-week sprints', body: 'Set up Jira and kept the frontend and backend teams on one release plan.' },
+      { title: 'Take it live, then hand it on', body: 'Launched with role-based access. Today I guide the interns on what to build next, the business requirements and the design.' },
     ],
-    shippedTitle: 'One platform, adopted in the first month.',
-    shippedIntro:
-      'The platform launched on schedule and replaced the paid tools outright. Six core modules shipped within the planned timeline with no scope overrun.',
+    shippedTitle: 'One platform people use every day.',
+    shippedIntro: 'People check in and out, apply for leave, log their time and see their own performance in one place.',
     deliverables: [
-      'Software Requirements Specification (SRS)',
-      'Unified executive dashboard (React + NestJS)',
-      'Desktop activity tracker integration layer',
-      'Jira performance metrics aggregation engine',
-      'HR leave management and payroll module',
-      'Role-based access control (RBAC)',
+      'Software requirements specification',
+      'Attendance with daily check-in and check-out',
+      'Leave balances and applications',
+      'Time logs from our own desktop tracker',
+      'Performance scores based on completed work',
+      'Repository health: pull requests, security and code quality',
+      'Role-based access control',
     ],
     websiteImages: [
+      { src: '/images/projects/case-ops4team-leave.png', caption: 'Leave balances, and applying for leave' },
       { src: '/images/projects/case-ops4team-desktop-1.png', caption: 'Projects list with team size and status' },
       { src: '/images/projects/case-ops4team-desktop-2.png', caption: 'Pull request size, benchmarked per project' },
       { src: '/images/projects/case-ops4team-desktop-3.png', caption: 'Code quality overview for a repository' },
